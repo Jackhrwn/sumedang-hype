@@ -1,0 +1,4 @@
+# Abaikan semua file cache di folder ini
+*
+# Kecuali file .gitignore ini sendiri
+!.gitignore
