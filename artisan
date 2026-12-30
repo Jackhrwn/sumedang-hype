@@ -1,0 +1,20 @@
+#!/usr/bin/env php
+<?php
+// Fungsi file: Titik masuk antarmuka baris perintah (CLI) Artisan untuk menjalankan perintah manajemen Laravel.
+
+define('LARAVEL_START', microtime(true));                           // Mencatat waktu mulai eksekusi perintah CLI
+
+require __DIR__.'/vendor/autoload.php';                             // Memuat autoloader Composer dan file helpers.php
+
+$app = require_once __DIR__.'/bootstrap/app.php';                   // Memuat instance aplikasi Laravel
+
+$kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);   // Membuat instance Kernel Konsol
+
+$status = $kernel->handle(                                          // Menjalankan perintah CLI dan menangkap kode status keluar
+    $input = new Symfony\Component\Console\Input\ArgvInput,         // Membaca argumen baris perintah
+    new Symfony\Component\Console\Output\ConsoleOutput              // Menyiapkan output ke terminal
+);
+
+$kernel->terminate($input, $status);                                // Menjalankan proses pembersihan setelah perintah selesai
+
+exit($status);                                                      // Mengakhiri skrip dengan kode status hasil eksekusi
