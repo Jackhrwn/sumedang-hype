@@ -1,0 +1,1226 @@
+/* Fungsi file: Gaya fitur tambahan (formulir lokasi/kontak, kartu event, detail event, profil, kategori, laporan). */
+
+.fs {                              /* Gaya untuk .fs */
+    border:2px solid var(--line);  /* Garis tepi */
+    border-radius:16px;            /* Sudut membulat */
+    padding:6px 16px 16px;         /* Jarak dalam */
+    margin:0 0 18px;               /* Jarak luar */
+    min-width:0;                   /* Lebar minimum */
+}
+
+.fs legend {             /* Gaya untuk .fs legend */
+    padding:0 8px;       /* Jarak dalam */
+    font-weight:800;     /* Ketebalan font */
+    color:var(--green);  /* Warna teks */
+}
+
+.grid2 {                        /* Gaya untuk .grid2 */
+    display:grid;               /* Jenis tata letak */
+    gap:0 14px;                 /* Jarak antar elemen */
+    grid-template-columns:1fr;  /* Jumlah dan lebar kolom grid */
+}
+
+.grid3 {                                  /* Gaya untuk .grid3 */
+    display:grid;                         /* Jenis tata letak */
+    gap:0 14px;                           /* Jarak antar elemen */
+    grid-template-columns:repeat(3,1fr);  /* Jumlah dan lebar kolom grid */
+}
+
+.tag {                      /* Gaya untuk .tag */
+    display:inline-block;   /* Jenis tata letak */
+    margin-left:6px;        /* Jarak luar kiri */
+    padding:0 8px;          /* Jarak dalam */
+    border-radius:10px;     /* Sudut membulat */
+    font-size:11px;         /* Ukuran font */
+    font-weight:700;        /* Ketebalan font */
+    vertical-align:middle;  /* Mengatur vertical-align */
+}
+
+.tag.req {                  /* Gaya untuk .tag.req */
+    background:var(--red);  /* Latar belakang */
+    color:var(--ivory);     /* Warna teks */
+}
+
+.tag.opt {                         /* Gaya untuk .tag.opt */
+    background:var(--cream);       /* Latar belakang */
+    color:var(--mute);             /* Warna teks */
+    border:1px solid var(--line);  /* Garis tepi */
+}
+
+.addr-guide {                       /* Gaya untuk .addr-guide */
+    margin:10px 0;                  /* Jarak luar */
+    padding:10px 14px;              /* Jarak dalam */
+    border:2px dashed var(--line);  /* Garis tepi */
+    border-radius:14px;             /* Sudut membulat */
+    font-size:14px;                 /* Ukuran font */
+}
+
+.addr-guide summary {    /* Gaya untuk .addr-guide summary */
+    cursor:pointer;      /* Bentuk kursor */
+    font-weight:600;     /* Ketebalan font */
+    color:var(--green);  /* Warna teks */
+}
+
+.addr-guide ul {        /* Gaya untuk .addr-guide ul */
+    margin:6px 0 0;     /* Jarak luar */
+    padding-left:18px;  /* Mengatur padding-left */
+}
+
+.agree {                     /* Gaya untuk .agree */
+    display:flex;            /* Jenis tata letak */
+    gap:10px;                /* Jarak antar elemen */
+    align-items:flex-start;  /* Perataan vertikal item flex */
+}
+
+.agree input {       /* Gaya untuk .agree input */
+    width:auto;      /* Lebar */
+    margin-top:4px;  /* Jarak luar atas */
+}
+
+.poster-thumb {                     /* Gaya untuk .poster-thumb */
+    max-height:140px;               /* Tinggi maksimum */
+    max-width:100%;                 /* Lebar maksimum */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:12px;             /* Sudut membulat */
+    margin-top:8px;                 /* Jarak luar atas */
+    object-fit:contain;             /* Cara gambar mengisi bingkai */
+    background:var(--cream);        /* Latar belakang */
+}
+
+.check {                 /* Gaya untuk .check */
+    display:flex;        /* Jenis tata letak */
+    gap:8px;             /* Jarak antar elemen */
+    align-items:center;  /* Perataan vertikal item flex */
+    font-weight:400;     /* Ketebalan font */
+}
+
+.check input {   /* Gaya untuk .check input */
+    width:auto;  /* Lebar */
+}
+
+input[readonly] {             /* Gaya untuk input[readonly] */
+    background:var(--cream);  /* Latar belakang */
+    color:var(--mute);        /* Warna teks */
+}
+
+.card.ev {                  /* Gaya untuk .card.ev */
+    display:flex;           /* Jenis tata letak */
+    flex-direction:column;  /* Arah item flex */
+    height:100%;            /* Tinggi */
+}
+
+.card.ev .pad {             /* Gaya untuk .card.ev .pad */
+    display:flex;           /* Jenis tata letak */
+    flex-direction:column;  /* Arah item flex */
+    flex:1;                 /* Pembagian ruang item flex */
+}
+
+.ev-tags {           /* Gaya untuk .ev-tags */
+    display:flex;    /* Jenis tata letak */
+    gap:6px;         /* Jarak antar elemen */
+    flex-wrap:wrap;  /* Pembungkusan item flex */
+}
+
+.card.ev h3 {                     /* Gaya untuk .card.ev h3 */
+    display:-webkit-box;          /* Jenis tata letak */
+    -webkit-line-clamp:2;         /* Mengatur -webkit-line-clamp */
+    line-clamp:2;                 /* Mengatur line-clamp */
+    -webkit-box-orient:vertical;  /* Mengatur -webkit-box-orient */
+    overflow:hidden;              /* Perilaku konten berlebih */
+    margin:10px 0 6px;            /* Jarak luar */
+    line-height:1.3;              /* Tinggi baris */
+}
+
+.card.ev .meta {      /* Gaya untuk .card.ev .meta */
+    line-height:1.6;  /* Tinggi baris */
+    margin:0 0 8px;   /* Jarak luar */
+}
+
+.card.ev .desc {                  /* Gaya untuk .card.ev .desc */
+    display:-webkit-box;          /* Jenis tata letak */
+    -webkit-line-clamp:2;         /* Mengatur -webkit-line-clamp */
+    line-clamp:2;                 /* Mengatur line-clamp */
+    -webkit-box-orient:vertical;  /* Mengatur -webkit-box-orient */
+    overflow:hidden;              /* Perilaku konten berlebih */
+    margin:0 0 14px;              /* Jarak luar */
+    color:var(--mute);            /* Warna teks */
+    font-size:14px;               /* Ukuran font */
+    line-height:1.5;              /* Tinggi baris */
+    min-height:3em;               /* Mengatur min-height */
+}
+
+.card.ev .btn {             /* Gaya untuk .card.ev .btn */
+    margin-top:auto;        /* Jarak luar atas */
+    align-self:flex-start;  /* Mengatur align-self */
+}
+
+.distance {                           /* Gaya untuk .distance */
+    display:inline-block;             /* Jenis tata letak */
+    margin:0 0 8px;                   /* Jarak luar */
+    padding:2px 10px;                 /* Jarak dalam */
+    border-radius:12px;               /* Sudut membulat */
+    background:#e9f1e4;               /* Latar belakang */
+    border:1.5px solid var(--green);  /* Garis tepi */
+    font-size:13px;                   /* Ukuran font */
+    font-weight:600;                  /* Ketebalan font */
+    color:var(--green);               /* Warna teks */
+}
+
+.cat-logo {              /* Gaya untuk .cat-logo */
+    width:28px;          /* Lebar */
+    height:28px;         /* Tinggi */
+    object-fit:contain;  /* Cara gambar mengisi bingkai */
+    border-radius:6px;   /* Sudut membulat */
+    flex:none;           /* Pembagian ruang item flex */
+}
+
+.cats a .cat-logo {  /* Gaya untuk .cats a .cat-logo */
+    width:30px;      /* Lebar */
+    height:30px;     /* Tinggi */
+}
+
+.avatar-xl {         /* Gaya untuk .avatar-xl */
+    width:96px;      /* Lebar */
+    height:96px;     /* Tinggi */
+    font-size:38px;  /* Ukuran font */
+}
+
+img.avatar {                  /* Gaya untuk img.avatar */
+    object-fit:cover;         /* Cara gambar mengisi bingkai */
+    background:var(--cream);  /* Latar belakang */
+}
+
+.profile-head {          /* Gaya untuk .profile-head */
+    display:flex;        /* Jenis tata letak */
+    gap:18px;            /* Jarak antar elemen */
+    align-items:center;  /* Perataan vertikal item flex */
+    margin:8px 0 20px;   /* Jarak luar */
+    flex-wrap:wrap;      /* Pembungkusan item flex */
+}
+
+.profile-head h1 {   /* Gaya untuk .profile-head h1 */
+    margin:0 0 4px;  /* Jarak luar */
+}
+
+.profile-form {       /* Gaya untuk .profile-form */
+    max-width:760px;  /* Lebar maksimum */
+}
+
+.forgot-link {             /* Gaya untuk .forgot-link */
+    display:inline-block;  /* Jenis tata letak */
+    margin:6px 0 0;        /* Jarak luar */
+    font-size:14px;        /* Ukuran font */
+    color:var(--red);      /* Warna teks */
+    text-decoration:none;  /* Dekorasi teks */
+    font-weight:600;       /* Ketebalan font */
+}
+
+.forgot-link:hover {            /* Gaya untuk .forgot-link:hover */
+    text-decoration:underline;  /* Dekorasi teks */
+}
+
+.geo-box {                         /* Gaya untuk .geo-box */
+    display:flex;                  /* Jenis tata letak */
+    gap:10px;                      /* Jarak antar elemen */
+    align-items:center;            /* Perataan vertikal item flex */
+    flex-wrap:wrap;                /* Pembungkusan item flex */
+    margin:10px 0 16px;            /* Jarak luar */
+    padding:12px 14px;             /* Jarak dalam */
+    border:2px solid var(--line);  /* Garis tepi */
+    border-radius:14px;            /* Sudut membulat */
+    background:var(--ivory);       /* Latar belakang */
+    font-size:14px;                /* Ukuran font */
+}
+
+.geo-box .grow {      /* Gaya untuk .geo-box .grow */
+    flex:1;           /* Pembagian ruang item flex */
+    min-width:200px;  /* Lebar minimum */
+}
+
+.detail {                /* Gaya untuk .detail */
+    display:grid;        /* Jenis tata letak */
+    gap:22px;            /* Jarak antar elemen */
+    padding:20px;        /* Jarak dalam */
+    margin-bottom:20px;  /* Jarak luar bawah */
+}
+
+.poster-box {                       /* Gaya untuk .poster-box */
+    background:var(--cream);        /* Latar belakang */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:16px;             /* Sudut membulat */
+    padding:10px;                   /* Jarak dalam */
+    display:flex;                   /* Jenis tata letak */
+    align-items:center;             /* Perataan vertikal item flex */
+    justify-content:center;         /* Perataan horizontal item flex */
+}
+
+.poster-box img {        /* Gaya untuk .poster-box img */
+    display:block;       /* Jenis tata letak */
+    width:100%;          /* Lebar */
+    height:auto;         /* Tinggi */
+    max-height:640px;    /* Tinggi maksimum */
+    object-fit:contain;  /* Cara gambar mengisi bingkai */
+    border-radius:10px;  /* Sudut membulat */
+}
+
+.detail-main {    /* Gaya untuk .detail-main */
+    min-width:0;  /* Lebar minimum */
+}
+
+.detail-main h1 {            /* Gaya untuk .detail-main h1 */
+    margin:10px 0 14px;      /* Jarak luar */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+    line-height:1.2;         /* Tinggi baris */
+}
+
+.facts {              /* Gaya untuk .facts */
+    display:grid;     /* Jenis tata letak */
+    gap:14px;         /* Jarak antar elemen */
+    margin:0 0 18px;  /* Jarak luar */
+    padding:0;        /* Jarak dalam */
+    list-style:none;  /* Mengatur list-style */
+}
+
+.facts li {                          /* Gaya untuk .facts li */
+    display:grid;                    /* Jenis tata letak */
+    grid-template-columns:28px 1fr;  /* Jumlah dan lebar kolom grid */
+    gap:10px;                        /* Jarak antar elemen */
+    align-items:start;               /* Perataan vertikal item flex */
+}
+
+.facts i {               /* Gaya untuk .facts i */
+    color:var(--green);  /* Warna teks */
+    font-size:18px;      /* Ukuran font */
+    margin-top:2px;      /* Jarak luar atas */
+}
+
+.facts b {                     /* Gaya untuk .facts b */
+    display:block;             /* Jenis tata letak */
+    font-size:12px;            /* Ukuran font */
+    text-transform:uppercase;  /* Mengatur text-transform */
+    letter-spacing:.04em;      /* Jarak antar huruf */
+    color:var(--mute);         /* Warna teks */
+}
+
+.facts span {                /* Gaya untuk .facts span */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+}
+
+.price-tag {                      /* Gaya untuk .price-tag */
+    display:inline-block;         /* Jenis tata letak */
+    padding:2px 12px;             /* Jarak dalam */
+    border-radius:12px;           /* Sudut membulat */
+    border:2px solid var(--ink);  /* Garis tepi */
+    background:var(--cream);      /* Latar belakang */
+    font-weight:800;              /* Ketebalan font */
+}
+
+.detail-section {                      /* Gaya untuk .detail-section */
+    margin:18px 0;                     /* Jarak luar */
+    padding-top:16px;                  /* Mengatur padding-top */
+    border-top:1px solid var(--line);  /* Mengatur border-top */
+}
+
+.detail-section h2 {  /* Gaya untuk .detail-section h2 */
+    margin:0 0 10px;  /* Jarak luar */
+    font-size:18px;   /* Ukuran font */
+}
+
+.detail-desc {               /* Gaya untuk .detail-desc */
+    white-space:pre-line;    /* Mengatur white-space */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+}
+
+#map {                              /* Gaya untuk #map */
+    height:320px;                   /* Tinggi */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:16px;             /* Sudut membulat */
+    margin:10px 0;                  /* Jarak luar */
+}
+
+.photo-list {        /* Gaya untuk .photo-list */
+    display:flex;    /* Jenis tata letak */
+    gap:10px;        /* Jarak antar elemen */
+    flex-wrap:wrap;  /* Pembungkusan item flex */
+    margin-top:8px;  /* Jarak luar atas */
+}
+
+.photo-item {           /* Gaya untuk .photo-item */
+    position:relative;  /* Jenis posisi elemen */
+    width:96px;         /* Lebar */
+    height:96px;        /* Tinggi */
+}
+
+.photo-item img {                 /* Gaya untuk .photo-item img */
+    width:100%;                   /* Lebar */
+    height:100%;                  /* Tinggi */
+    object-fit:cover;             /* Cara gambar mengisi bingkai */
+    border:2px solid var(--ink);  /* Garis tepi */
+    border-radius:10px;           /* Sudut membulat */
+}
+
+.photo-remove {         /* Gaya untuk .photo-remove */
+    position:absolute;  /* Jenis posisi elemen */
+    top:-8px;           /* Mengatur top */
+    right:-8px;         /* Jarak dari kanan */
+    width:26px;         /* Lebar */
+    height:26px;        /* Tinggi */
+    padding:0;          /* Jarak dalam */
+    border-radius:50%;  /* Sudut membulat */
+    line-height:1;      /* Tinggi baris */
+    font-size:16px;     /* Ukuran font */
+    box-shadow:none;    /* Bayangan lembut */
+}
+
+.photo-error {         /* Gaya untuk .photo-error */
+    color:var(--red);  /* Warna teks */
+    font-size:14px;    /* Ukuran font */
+    margin:6px 0 0;    /* Jarak luar */
+}
+
+.lightbox {                         /* Gaya untuk .lightbox */
+    position:fixed;                 /* Jenis posisi elemen */
+    inset:0;                        /* Mengatur inset */
+    z-index:1000;                   /* Mengatur z-index */
+    display:flex;                   /* Jenis tata letak */
+    align-items:center;             /* Perataan vertikal item flex */
+    justify-content:center;         /* Perataan horizontal item flex */
+    background:rgba(48,39,30,.88);  /* Latar belakang */
+    padding:20px;                   /* Jarak dalam */
+}
+
+.lightbox[hidden] {  /* Gaya untuk .lightbox[hidden] */
+    display:none;    /* Jenis tata letak */
+}
+
+.lightbox img {               /* Gaya untuk .lightbox img */
+    max-width:100%;           /* Lebar maksimum */
+    max-height:100%;          /* Tinggi maksimum */
+    object-fit:contain;       /* Cara gambar mengisi bingkai */
+    border-radius:8px;        /* Sudut membulat */
+    background:var(--ivory);  /* Latar belakang */
+}
+
+.lightbox-close {       /* Gaya untuk .lightbox-close */
+    position:absolute;  /* Jenis posisi elemen */
+    top:14px;           /* Mengatur top */
+    right:16px;         /* Jarak dari kanan */
+    width:42px;         /* Lebar */
+    height:42px;        /* Tinggi */
+    padding:0;          /* Jarak dalam */
+    border-radius:50%;  /* Sudut membulat */
+    font-size:26px;     /* Ukuran font */
+    line-height:1;      /* Tinggi baris */
+}
+
+.cat-admin {             /* Gaya untuk .cat-admin */
+    display:grid;        /* Jenis tata letak */
+    gap:14px;            /* Jarak antar elemen */
+    padding:16px;        /* Jarak dalam */
+    margin-bottom:14px;  /* Jarak luar bawah */
+}
+
+.cat-admin-head {        /* Gaya untuk .cat-admin-head */
+    display:flex;        /* Jenis tata letak */
+    gap:12px;            /* Jarak antar elemen */
+    align-items:center;  /* Perataan vertikal item flex */
+    flex-wrap:wrap;      /* Pembungkusan item flex */
+}
+
+.cat-preview {                      /* Gaya untuk .cat-preview */
+    width:56px;                     /* Lebar */
+    height:56px;                    /* Tinggi */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:14px;             /* Sudut membulat */
+    background:var(--cream);        /* Latar belakang */
+    display:flex;                   /* Jenis tata letak */
+    align-items:center;             /* Perataan vertikal item flex */
+    justify-content:center;         /* Perataan horizontal item flex */
+    font-size:26px;                 /* Ukuran font */
+    color:var(--green);             /* Warna teks */
+    overflow:hidden;                /* Perilaku konten berlebih */
+    flex:none;                      /* Pembagian ruang item flex */
+}
+
+.cat-preview img {       /* Gaya untuk .cat-preview img */
+    width:100%;          /* Lebar */
+    height:100%;         /* Tinggi */
+    object-fit:contain;  /* Cara gambar mengisi bingkai */
+}
+
+.slug-chip {                       /* Gaya untuk .slug-chip */
+    display:inline-block;          /* Jenis tata letak */
+    padding:1px 10px;              /* Jarak dalam */
+    border-radius:10px;            /* Sudut membulat */
+    background:var(--cream);       /* Latar belakang */
+    border:1px solid var(--line);  /* Garis tepi */
+    font-size:12px;                /* Ukuran font */
+    color:var(--mute);             /* Warna teks */
+}
+
+.cat-admin details {                   /* Gaya untuk .cat-admin details */
+    border-top:1px solid var(--line);  /* Mengatur border-top */
+    padding-top:10px;                  /* Mengatur padding-top */
+}
+
+.cat-admin summary {     /* Gaya untuk .cat-admin summary */
+    cursor:pointer;      /* Bentuk kursor */
+    font-weight:600;     /* Ketebalan font */
+    color:var(--green);  /* Warna teks */
+}
+
+.report-photos {     /* Gaya untuk .report-photos */
+    display:flex;    /* Jenis tata letak */
+    gap:8px;         /* Jarak antar elemen */
+    flex-wrap:wrap;  /* Pembungkusan item flex */
+    margin:8px 0;    /* Jarak luar */
+}
+
+.report-photos img {              /* Gaya untuk .report-photos img */
+    width:88px;                   /* Lebar */
+    height:88px;                  /* Tinggi */
+    object-fit:cover;             /* Cara gambar mengisi bingkai */
+    border:2px solid var(--ink);  /* Garis tepi */
+    border-radius:10px;           /* Sudut membulat */
+    cursor:zoom-in;               /* Bentuk kursor */
+    transition:transform .15s;    /* Mengatur transition */
+}
+
+.report-photos img:hover {  /* Gaya untuk .report-photos img:hover */
+    transform:scale(1.05);  /* Mengatur transform */
+}
+
+.btn.danger {            /* Gaya untuk .btn.danger */
+    background:#b94035;  /* Latar belakang */
+}
+
+.confirm-card {       /* Gaya untuk .confirm-card */
+    max-width:560px;  /* Lebar maksimum */
+    padding:20px;     /* Jarak dalam */
+}
+
+.confirm-card dl {                    /* Gaya untuk .confirm-card dl */
+    display:grid;                     /* Jenis tata letak */
+    grid-template-columns:130px 1fr;  /* Jumlah dan lebar kolom grid */
+    gap:8px 12px;                     /* Jarak antar elemen */
+    margin:14px 0;                    /* Jarak luar */
+}
+
+.confirm-card dt {             /* Gaya untuk .confirm-card dt */
+    color:var(--mute);         /* Warna teks */
+    font-size:13px;            /* Ukuran font */
+    text-transform:uppercase;  /* Mengatur text-transform */
+    letter-spacing:.04em;      /* Jarak antar huruf */
+}
+
+.confirm-card dd {           /* Gaya untuk .confirm-card dd */
+    margin:0;                /* Jarak luar */
+    font-weight:600;         /* Ketebalan font */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+}
+
+@media(min-width:640px) {               /* Aturan untuk layar (min-width:640px) */
+    .grid2 {                            /* Gaya untuk .grid2 */
+        grid-template-columns:1fr 1fr;  /* Jumlah dan lebar kolom grid */
+    }
+}
+
+@media(min-width:900px) {                             /* Aturan untuk layar (min-width:900px) */
+    .detail {                                         /* Gaya untuk .detail */
+        grid-template-columns:minmax(280px,2fr) 3fr;  /* Jumlah dan lebar kolom grid */
+        align-items:start;                            /* Perataan vertikal item flex */
+    }
+    .poster-box {         /* Gaya untuk .poster-box */
+        position:sticky;  /* Jenis posisi elemen */
+        top:16px;         /* Mengatur top */
+    }
+}
+
+@media(max-width:520px) {                   /* Aturan untuk layar (max-width:520px) */
+    .grid3 {                                /* Gaya untuk .grid3 */
+        grid-template-columns:1fr 1fr 1fr;  /* Jumlah dan lebar kolom grid */
+        gap:0 8px;                          /* Jarak antar elemen */
+    }
+    .confirm-card dl {              /* Gaya untuk .confirm-card dl */
+        grid-template-columns:1fr;  /* Jumlah dan lebar kolom grid */
+    }
+}
+
+/* ===== Menu profil, dialog, login sosial, crop foto, kontak, kartu event, tabel admin, sidebar sticky ===== */  /* Mengatur /* ===== Menu profil, dialog, login sosial, crop foto, kontak, kartu event, tabel admin, sidebar sticky =====  */
+
+.top-right {             /* Gaya untuk .top-right */
+    display:flex;        /* Jenis tata letak */
+    align-items:center;  /* Perataan vertikal item flex */
+    gap:12px;            /* Jarak antar elemen */
+}
+
+.visually-hidden {       /* Gaya untuk .visually-hidden */
+    position:absolute;   /* Jenis posisi elemen */
+    width:1px;           /* Lebar */
+    height:1px;          /* Tinggi */
+    margin:-1px;         /* Jarak luar */
+    padding:0;           /* Jarak dalam */
+    overflow:hidden;     /* Perilaku konten berlebih */
+    clip:rect(0,0,0,0);  /* Mengatur clip */
+    border:0;            /* Garis tepi */
+}
+
+.avatar-md {         /* Gaya untuk .avatar-md */
+    width:40px;      /* Lebar */
+    height:40px;     /* Tinggi */
+    font-size:16px;  /* Ukuran font */
+}
+
+.avatar-lg {         /* Gaya untuk .avatar-lg */
+    width:56px;      /* Lebar */
+    height:56px;     /* Tinggi */
+    font-size:22px;  /* Ukuran font */
+}
+
+.profile-menu {         /* Gaya untuk .profile-menu */
+    position:relative;  /* Jenis posisi elemen */
+}
+
+.profile-trigger {                             /* Gaya untuk .profile-trigger */
+    padding:0;                                 /* Jarak dalam */
+    border-radius:50%;                         /* Sudut membulat */
+    background:transparent;                    /* Latar belakang */
+    border:0;                                  /* Garis tepi */
+    box-shadow:none;                           /* Bayangan lembut */
+    line-height:0;                             /* Tinggi baris */
+    transition:transform .15s,box-shadow .2s;  /* Mengatur transition */
+}
+
+.profile-trigger:hover {               /* Gaya untuk .profile-trigger:hover */
+    transform:scale(1.06);             /* Mengatur transform */
+    box-shadow:0 0 0 3px var(--line);  /* Bayangan lembut */
+}
+
+.profile-trigger:active {  /* Gaya untuk .profile-trigger:active */
+    transform:scale(.96);  /* Mengatur transform */
+}
+
+.profile-menu.is-open .profile-trigger {  /* Gaya untuk .profile-menu.is-open .profile-trigger */
+    box-shadow:0 0 0 3px var(--red);      /* Bayangan lembut */
+}
+
+.profile-panel {                             /* Gaya untuk .profile-panel */
+    position:absolute;                       /* Jenis posisi elemen */
+    right:0;                                 /* Jarak dari kanan */
+    top:calc(100% + 10px);                   /* Mengatur top */
+    z-index:60;                              /* Mengatur z-index */
+    width:min(290px,calc(100vw - 32px));     /* Lebar */
+    background:var(--ivory);                 /* Latar belakang */
+    border:2.5px solid var(--ink);           /* Garis tepi */
+    border-radius:18px;                      /* Sudut membulat */
+    box-shadow:0 10px 0 rgba(48,39,30,.12);  /* Bayangan lembut */
+    padding:8px;                             /* Jarak dalam */
+    opacity:0;                               /* Mengatur opacity */
+    transform:translateY(-6px) scale(.98);   /* Mengatur transform */
+    transform-origin:top right;              /* Mengatur transform-origin */
+    pointer-events:none;                     /* Mengatur pointer-events */
+    transition:opacity .18s,transform .18s;  /* Mengatur transition */
+}
+
+.profile-panel[hidden] {  /* Gaya untuk .profile-panel[hidden] */
+    display:none;         /* Jenis tata letak */
+}
+
+.profile-menu.is-open .profile-panel {  /* Gaya untuk .profile-menu.is-open .profile-panel */
+    opacity:1;                          /* Mengatur opacity */
+    transform:none;                     /* Mengatur transform */
+    pointer-events:auto;                /* Mengatur pointer-events */
+}
+
+.profile-card {                           /* Gaya untuk .profile-card */
+    display:flex;                         /* Jenis tata letak */
+    gap:12px;                             /* Jarak antar elemen */
+    align-items:center;                   /* Perataan vertikal item flex */
+    padding:10px;                         /* Jarak dalam */
+    border-bottom:1px solid var(--line);  /* Garis tepi bawah */
+    margin-bottom:6px;                    /* Jarak luar bawah */
+}
+
+.profile-card div {  /* Gaya untuk .profile-card div */
+    min-width:0;     /* Lebar minimum */
+}
+
+.profile-card b,.profile-card small {  /* Gaya untuk .profile-card b,.profile-card small */
+    display:block;                     /* Jenis tata letak */
+    overflow:hidden;                   /* Perilaku konten berlebih */
+    text-overflow:ellipsis;            /* Mengatur text-overflow */
+    white-space:nowrap;                /* Mengatur white-space */
+}
+
+.profile-card small {   /* Gaya untuk .profile-card small */
+    color:var(--mute);  /* Warna teks */
+    margin-bottom:4px;  /* Jarak luar bawah */
+}
+
+.profile-item {                                /* Gaya untuk .profile-item */
+    display:flex;                              /* Jenis tata letak */
+    gap:10px;                                  /* Jarak antar elemen */
+    align-items:center;                        /* Perataan vertikal item flex */
+    padding:10px 12px;                         /* Jarak dalam */
+    border-radius:12px;                        /* Sudut membulat */
+    text-decoration:none;                      /* Dekorasi teks */
+    font-weight:600;                           /* Ketebalan font */
+    transition:background .15s,transform .1s;  /* Mengatur transition */
+}
+
+.profile-item:hover,.profile-item:focus-visible {  /* Gaya untuk .profile-item:hover,.profile-item:focus-visible */
+    background:var(--cream);                       /* Latar belakang */
+}
+
+.profile-item:active {     /* Gaya untuk .profile-item:active */
+    transform:scale(.98);  /* Mengatur transform */
+}
+
+.profile-item.danger {                 /* Gaya untuk .profile-item.danger */
+    color:var(--red);                  /* Warna teks */
+    margin-top:4px;                    /* Jarak luar atas */
+    border-top:1px solid var(--line);  /* Mengatur border-top */
+    border-radius:0 0 12px 12px;       /* Sudut membulat */
+}
+
+body.modal-open {     /* Gaya untuk body.modal-open */
+    overflow:hidden;  /* Perilaku konten berlebih */
+}
+
+.modal {                           /* Gaya untuk .modal */
+    position:fixed;                /* Jenis posisi elemen */
+    inset:0;                       /* Mengatur inset */
+    z-index:1100;                  /* Mengatur z-index */
+    display:flex;                  /* Jenis tata letak */
+    align-items:center;            /* Perataan vertikal item flex */
+    justify-content:center;        /* Perataan horizontal item flex */
+    padding:20px;                  /* Jarak dalam */
+    background:rgba(48,39,30,.6);  /* Latar belakang */
+}
+
+.modal[hidden] {   /* Gaya untuk .modal[hidden] */
+    display:none;  /* Jenis tata letak */
+}
+
+.modal-box {                                /* Gaya untuk .modal-box */
+    width:min(420px,100%);                  /* Lebar */
+    background:var(--ivory);                /* Latar belakang */
+    border:2.5px solid var(--ink);          /* Garis tepi */
+    border-radius:22px;                     /* Sudut membulat */
+    padding:26px 22px;                      /* Jarak dalam */
+    text-align:center;                      /* Perataan teks */
+    box-shadow:0 10px 0 rgba(48,39,30,.2);  /* Bayangan lembut */
+    animation:fadeUp .2s ease both;         /* Mengatur animation */
+}
+
+.modal-icon {          /* Gaya untuk .modal-icon */
+    font-size:38px;    /* Ukuran font */
+    color:var(--red);  /* Warna teks */
+}
+
+.modal-box h2 {    /* Gaya untuk .modal-box h2 */
+    margin:8px 0;  /* Jarak luar */
+}
+
+.modal-actions {             /* Gaya untuk .modal-actions */
+    display:flex;            /* Jenis tata letak */
+    gap:10px;                /* Jarak antar elemen */
+    justify-content:center;  /* Perataan horizontal item flex */
+    flex-wrap:wrap;          /* Pembungkusan item flex */
+    margin-top:18px;         /* Jarak luar atas */
+}
+
+.modal-actions .btn,.modal-actions button {  /* Gaya untuk .modal-actions .btn,.modal-actions button */
+    min-width:130px;                         /* Lebar minimum */
+}
+
+.btn.is-loading {         /* Gaya untuk .btn.is-loading */
+    opacity:.7;           /* Mengatur opacity */
+    pointer-events:none;  /* Mengatur pointer-events */
+}
+
+.social-login {      /* Gaya untuk .social-login */
+    margin-top:6px;  /* Jarak luar atas */
+}
+
+.divider {               /* Gaya untuk .divider */
+    display:flex;        /* Jenis tata letak */
+    align-items:center;  /* Perataan vertikal item flex */
+    gap:12px;            /* Jarak antar elemen */
+    margin:14px 0;       /* Jarak luar */
+    color:var(--mute);   /* Warna teks */
+    font-size:13px;      /* Ukuran font */
+}
+
+.divider::before,.divider::after {  /* Gaya untuk .divider::before,.divider::after */
+    content:"";                     /* Konten pseudo-elemen */
+    flex:1;                         /* Pembagian ruang item flex */
+    height:1px;                     /* Tinggi */
+    background:var(--line);         /* Latar belakang */
+}
+
+.btn-social {                                                  /* Gaya untuk .btn-social */
+    display:flex;                                              /* Jenis tata letak */
+    align-items:center;                                        /* Perataan vertikal item flex */
+    justify-content:center;                                    /* Perataan horizontal item flex */
+    gap:10px;                                                  /* Jarak antar elemen */
+    margin-bottom:10px;                                        /* Jarak luar bawah */
+    padding:11px 16px;                                         /* Jarak dalam */
+    min-height:46px;                                           /* Mengatur min-height */
+    border:2.5px solid var(--ink);                             /* Garis tepi */
+    border-radius:16px;                                        /* Sudut membulat */
+    background:#fff;                                           /* Latar belakang */
+    color:var(--ink);                                          /* Warna teks */
+    font-weight:600;                                           /* Ketebalan font */
+    text-decoration:none;                                      /* Dekorasi teks */
+    box-shadow:0 3px 0 rgba(48,39,30,.2);                      /* Bayangan lembut */
+    transition:transform .15s,background .2s,box-shadow .15s;  /* Mengatur transition */
+}
+
+.btn-social:hover {              /* Gaya untuk .btn-social:hover */
+    background:var(--cream);     /* Latar belakang */
+    transform:translateY(-2px);  /* Mengatur transform */
+}
+
+.btn-social:active {            /* Gaya untuk .btn-social:active */
+    transform:translateY(1px);  /* Mengatur transform */
+    box-shadow:none;            /* Bayangan lembut */
+}
+
+.btn-social i {      /* Gaya untuk .btn-social i */
+    font-size:18px;  /* Ukuran font */
+}
+
+.accounts {           /* Gaya untuk .accounts */
+    margin-top:18px;  /* Jarak luar atas */
+}
+
+.accounts h2 {       /* Gaya untuk .accounts h2 */
+    margin:0 0 6px;  /* Jarak luar */
+}
+
+.account-row {                         /* Gaya untuk .account-row */
+    display:flex;                      /* Jenis tata letak */
+    gap:12px;                          /* Jarak antar elemen */
+    align-items:center;                /* Perataan vertikal item flex */
+    justify-content:space-between;     /* Perataan horizontal item flex */
+    flex-wrap:wrap;                    /* Pembungkusan item flex */
+    padding:12px 0;                    /* Jarak dalam */
+    border-top:1px solid var(--line);  /* Mengatur border-top */
+}
+
+.account-name {          /* Gaya untuk .account-name */
+    display:flex;        /* Jenis tata letak */
+    gap:8px;             /* Jarak antar elemen */
+    align-items:center;  /* Perataan vertikal item flex */
+    font-weight:600;     /* Ketebalan font */
+    flex-wrap:wrap;      /* Pembungkusan item flex */
+}
+
+.account-name small {        /* Gaya untuk .account-name small */
+    display:block;           /* Jenis tata letak */
+    width:100%;              /* Lebar */
+    margin-left:26px;        /* Jarak luar kiri */
+    font-weight:400;         /* Ketebalan font */
+    color:var(--mute);       /* Warna teks */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+}
+
+.photo-edit {            /* Gaya untuk .photo-edit */
+    display:flex;        /* Jenis tata letak */
+    gap:16px;            /* Jarak antar elemen */
+    align-items:center;  /* Perataan vertikal item flex */
+    flex-wrap:wrap;      /* Pembungkusan item flex */
+}
+
+.crop-modal {                      /* Gaya untuk .crop-modal */
+    position:fixed;                /* Jenis posisi elemen */
+    inset:0;                       /* Mengatur inset */
+    z-index:1100;                  /* Mengatur z-index */
+    display:flex;                  /* Jenis tata letak */
+    align-items:flex-start;        /* Tempatkan card mulai dari atas viewport */
+    justify-content:center;        /* Perataan horizontal item flex */
+    padding:16px 16px 0;           /* Card mulai dari tepi atas */
+    box-sizing:border-box;         /* Jaga padding tetap di dalam viewport */
+    width:100%;                    /* Lebar maksimum modal */
+    max-width:100vw;               /* Cegah modal melewati viewport */
+    max-height:100vh;              /* Tinggi maksimum modal */
+    max-height:100dvh;             /* Tinggi viewport dinamis */
+    background:rgba(48,39,30,.7);  /* Latar belakang */
+    overflow-y:auto;               /* Mengatur overflow-y */
+}
+
+.crop-modal[hidden] {  /* Gaya untuk .crop-modal[hidden] */
+    display:none;      /* Jenis tata letak */
+}
+
+.crop-box {                         /* Gaya untuk .crop-box */
+    width:min(320px,100%);          /* Lebar */
+    max-width:320px;                /* Batasi lebar kartu */
+    align-self:flex-start;          /* Jaga card tetap di bagian atas modal */
+    max-height:calc(100vh - 32px);  /* Batasi tinggi kartu terhadap viewport */
+    max-height:calc(100dvh - 32px); /* Tinggi kartu untuk viewport dinamis */
+    box-sizing:border-box;          /* Padding termasuk dalam lebar kartu */
+    background:var(--ivory);        /* Latar belakang */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:22px;             /* Sudut membulat */
+    padding:18px;                   /* Jarak dalam */
+    margin:0 auto;                  /* Letakkan card di atas secara horizontal */
+    overflow-y:auto;                /* Gulir kartu jika viewport terlalu pendek */
+}
+
+.crop-box h2 {        /* Gaya untuk .crop-box h2 */
+    margin:0 0 12px;  /* Jarak luar */
+    font-size:20px;   /* Ukuran font */
+}
+
+.crop-stage {                /* Gaya untuk .crop-stage */
+    display:flex;            /* Jenis tata letak */
+    justify-content:center;  /* Perataan horizontal item flex */
+    width:100%;              /* Area stage mengikuti lebar kartu */
+    min-width:0;             /* Izinkan stage mengecil di layar sempit */
+    box-sizing:border-box;   /* Jaga stage tetap di dalam card */
+}
+
+.crop-viewport {                    /* Gaya untuk .crop-viewport */
+    position:relative;              /* Jenis posisi elemen */
+    width:min(240px,100%);         /* Lebar desktop yang lebih ringkas; mengecil di layar sempit */
+    aspect-ratio:1 / 1;             /* Pertahankan area crop persegi */
+    height:auto;                    /* Tinggi mengikuti lebar responsif */
+    max-width:100%;                 /* Lebar maksimum */
+    min-width:0;                    /* Jangan memaksa overflow pada kartu */
+    box-sizing:border-box;          /* Ukuran persegi mencakup border */
+    overflow:hidden;                /* Perilaku konten berlebih */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:16px;             /* Sudut membulat */
+    background:var(--cream);        /* Latar belakang */
+    touch-action:none;              /* Mengatur touch-action */
+    cursor:grab;                    /* Bentuk kursor */
+    outline-offset:3px;             /* Jarak garis fokus */
+}
+
+.crop-viewport:active {  /* Gaya untuk .crop-viewport:active */
+    cursor:grabbing;     /* Bentuk kursor */
+}
+
+.crop-viewport img {         /* Gaya untuk .crop-viewport img */
+    position:absolute;       /* Jenis posisi elemen */
+    left:0;                  /* Jarak dari kiri */
+    top:0;                   /* Mengatur top */
+    max-width:none;          /* Lebar maksimum */
+    user-select:none;        /* Mengatur user-select */
+    -webkit-user-drag:none;  /* Mengatur -webkit-user-drag */
+    pointer-events:none;     /* Mengatur pointer-events */
+}
+
+.crop-viewport::after {                            /* Gaya untuk .crop-viewport::after */
+    content:"";                                    /* Konten pseudo-elemen */
+    position:absolute;                             /* Jenis posisi elemen */
+    inset:0;                                       /* Mengatur inset */
+    border-radius:50%;                             /* Sudut membulat */
+    box-shadow:0 0 0 999px rgba(255,248,233,.55);  /* Bayangan lembut */
+    pointer-events:none;                           /* Mengatur pointer-events */
+}
+
+.crop-zoom {          /* Gaya untuk .crop-zoom */
+    display:block;    /* Jenis tata letak */
+    margin-top:12px;  /* Jarak luar atas */
+    font-weight:600;  /* Ketebalan font */
+    font-size:14px;   /* Ukuran font */
+}
+
+.crop-zoom input {            /* Gaya untuk .crop-zoom input */
+    width:100%;               /* Slider mengikuti lebar card */
+    box-sizing:border-box;    /* Lebar slider termasuk padding bawaan */
+    padding:0;                /* Jarak dalam */
+    border:0;                 /* Garis tepi */
+    accent-color:var(--red);  /* Mengatur accent-color */
+}
+
+.crop-preview-row {      /* Gaya untuk .crop-preview-row */
+    display:flex;        /* Jenis tata letak */
+    gap:12px;            /* Jarak antar elemen */
+    align-items:center;  /* Perataan vertikal item flex */
+    margin:12px 0;       /* Jarak luar */
+}
+
+.crop-preview {                     /* Gaya untuk .crop-preview */
+    width:64px;                     /* Lebar */
+    height:64px;                    /* Tinggi */
+    max-width:64px;                 /* Jangan ubah pratinjau */
+    border-radius:50%;              /* Sudut membulat */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    background:#fff;                /* Latar belakang */
+}
+
+.crop-preview-row {                  /* Pratinjau dalam card crop */
+    flex-wrap:wrap;                 /* Teks dapat turun pada layar sempit */
+}
+
+.crop-preview-row .meta {            /* Teks samping pratinjau */
+    min-width:0;                    /* Izinkan teks mengecil */
+    flex:1 1 120px;                 /* Isi sisa ruang dan tetap membungkus */
+}
+
+.crop-box .modal-actions .btn,    /* Tombol aksi di dalam area card crop (varian .btn) */
+.crop-box .modal-actions button { /* Tombol aksi selalu tetap di dalam card */
+    box-sizing:border-box;         /* Lebar tombol termasuk padding */
+    max-width:100%;                /* Jangan melewati lebar card */
+    min-width:0;                   /* Hapus minimum global agar dapat membungkus */
+    flex:1 1 130px;                /* Dua tombol membungkus saat ruang kurang */
+}
+
+@media(max-width:359px) {             /* Penyesuaian untuk layar sangat sempit */
+    .crop-modal {                     /* Ruang luang modal lebih kecil */
+        padding:8px;                  /* Jarak dalam */
+    }
+
+    .crop-box {                       /* Card crop tetap muat */
+        max-height:calc(100vh - 16px); /* Batasi tinggi terhadap viewport */
+        max-height:calc(100dvh - 16px); /* Tinggi card untuk viewport dinamis */
+        padding:14px;                 /* Padding lebih kecil */
+    }
+
+    .crop-viewport {                  /* Area crop menjadi responsif */
+        width:100%;                   /* Isi lebar stage yang tersedia */
+        max-width:280px;              /* Pertahankan maksimum 280px */
+    }
+}
+
+.contact-actions {                        /* Gaya untuk .contact-actions */
+    display:grid;                         /* Jenis tata letak */
+    gap:10px;                             /* Jarak antar elemen */
+    grid-template-columns:repeat(2,1fr);  /* Jumlah dan lebar kolom grid */
+}
+
+.contact-btn {                                                 /* Gaya untuk .contact-btn */
+    display:flex;                                              /* Jenis tata letak */
+    align-items:center;                                        /* Perataan vertikal item flex */
+    justify-content:center;                                    /* Perataan horizontal item flex */
+    gap:8px;                                                   /* Jarak antar elemen */
+    min-height:48px;                                           /* Mengatur min-height */
+    padding:10px 14px;                                         /* Jarak dalam */
+    border:2.5px solid var(--ink);                             /* Garis tepi */
+    border-radius:16px;                                        /* Sudut membulat */
+    background:var(--ivory);                                   /* Latar belakang */
+    color:var(--ink);                                          /* Warna teks */
+    font-weight:600;                                           /* Ketebalan font */
+    text-decoration:none;                                      /* Dekorasi teks */
+    box-shadow:0 3px 0 rgba(48,39,30,.2);                      /* Bayangan lembut */
+    transition:transform .15s,background .2s,box-shadow .15s;  /* Mengatur transition */
+}
+
+.contact-btn i {         /* Gaya untuk .contact-btn i */
+    font-size:19px;      /* Ukuran font */
+    color:var(--green);  /* Warna teks */
+}
+
+.contact-btn:hover {             /* Gaya untuk .contact-btn:hover */
+    background:var(--cream);     /* Latar belakang */
+    transform:translateY(-2px);  /* Mengatur transform */
+}
+
+.contact-btn:active {           /* Gaya untuk .contact-btn:active */
+    transform:translateY(1px);  /* Mengatur transform */
+    box-shadow:none;            /* Bayangan lembut */
+}
+
+.contact-note {                     /* Kotak sorotan informasi kontak tambahan */
+    display:flex;                   /* Tata letak ikon dan teks sejajar */
+    align-items:flex-start;         /* Sejajarkan ikon di bagian atas */
+    gap:10px;                       /* Jarak antara ikon dan teks */
+    margin-top:12px;                /* Jarak atas dari tombol kontak */
+    padding:12px 14px;              /* Jarak dalam kotak */
+    background:var(--cream);        /* Latar krem hangat agar menonjol dari kartu ivory */
+    border-left:4px solid var(--green);  /* Garis aksen hijau di sisi kiri */
+    border-radius:12px;             /* Sudut membulat */
+    color:var(--ink);               /* Warna teks utama agar kontras dan jelas */
+}
+
+.contact-note i {                   /* Ikon di dalam kotak catatan kontak */
+    color:var(--green);             /* Warna ikon hijau tema */
+    font-size:18px;                 /* Ukuran ikon */
+    margin-top:2px;                 /* Penyelarasan posisi vertikal ikon */
+    flex:0 0 auto;                  /* Mencegah ikon menyusut */
+}
+
+.contact-note b {                   /* Judul kotak informasi kontak tambahan */
+    display:block;                  /* Baris tersendiri di atas isi catatan */
+    font-size:14px;                 /* Ukuran font judul */
+    margin-bottom:2px;              /* Jarak bawah ke teks catatan */
+}
+
+.contact-note p {                   /* Isi teks informasi kontak tambahan */
+    margin:0;                       /* Hapus margin default paragraf */
+    font-size:14px;                 /* Ukuran teks yang nyaman dibaca */
+    line-height:1.5;                /* Jarak antar baris */
+}
+
+.card.ev {                                    /* Gaya untuk .card.ev */
+    border-radius:20px;                       /* Sudut membulat */
+    overflow:hidden;                          /* Perilaku konten berlebih */
+    transition:transform .2s,box-shadow .2s;  /* Mengatur transition */
+}
+
+.card.ev:hover {                             /* Gaya untuk .card.ev:hover */
+    transform:translateY(-4px);              /* Mengatur transform */
+    box-shadow:0 10px 0 rgba(48,39,30,.14);  /* Bayangan lembut */
+}
+
+.ev-media {                   /* Gaya untuk .ev-media */
+    position:relative;        /* Jenis posisi elemen */
+    background:var(--green);  /* Latar belakang */
+}
+
+.ev-media img {                            /* Gaya untuk .ev-media img */
+    width:100%;                            /* Lebar */
+    aspect-ratio:4/3;                      /* Rasio lebar-tinggi */
+    object-fit:cover;                      /* Cara gambar mengisi bingkai */
+    object-position:center top;            /* Mengatur object-position */
+    display:block;                         /* Jenis tata letak */
+    border-bottom:2.5px solid var(--ink);  /* Garis tepi bawah */
+}
+
+.ev-cat {                         /* Gaya untuk .ev-cat */
+    position:absolute;            /* Jenis posisi elemen */
+    left:10px;                    /* Jarak dari kiri */
+    top:10px;                     /* Mengatur top */
+    max-width:calc(100% - 20px);  /* Lebar maksimum */
+    padding:2px 12px;             /* Jarak dalam */
+    border:2px solid var(--ink);  /* Garis tepi */
+    border-radius:20px;           /* Sudut membulat */
+    background:var(--ivory);      /* Latar belakang */
+    font-size:12px;               /* Ukuran font */
+    font-weight:700;              /* Ketebalan font */
+    overflow:hidden;              /* Perilaku konten berlebih */
+    text-overflow:ellipsis;       /* Mengatur text-overflow */
+    white-space:nowrap;           /* Mengatur white-space */
+}
+
+.ev-demo {                        /* Gaya untuk .ev-demo */
+    position:absolute;            /* Jenis posisi elemen */
+    right:10px;                   /* Jarak dari kanan */
+    top:10px;                     /* Mengatur top */
+    padding:2px 10px;             /* Jarak dalam */
+    border:2px solid var(--ink);  /* Garis tepi */
+    border-radius:20px;           /* Sudut membulat */
+    background:#f3d9a0;           /* Latar belakang */
+    font-size:12px;               /* Ukuran font */
+    font-weight:700;              /* Ketebalan font */
+}
+
+.ev-info {              /* Gaya untuk .ev-info */
+    list-style:none;    /* Mengatur list-style */
+    margin:0 0 8px;     /* Jarak luar */
+    padding:0;          /* Jarak dalam */
+    display:grid;       /* Jenis tata letak */
+    gap:6px;            /* Jarak antar elemen */
+    font-size:14px;     /* Ukuran font */
+    color:var(--mute);  /* Warna teks */
+}
+
+.ev-info li {                        /* Gaya untuk .ev-info li */
+    display:grid;                    /* Jenis tata letak */
+    grid-template-columns:20px 1fr;  /* Jumlah dan lebar kolom grid */
+    gap:8px;                         /* Jarak antar elemen */
+    align-items:start;               /* Perataan vertikal item flex */
+}
+
+.ev-info i {             /* Gaya untuk .ev-info i */
+    color:var(--green);  /* Warna teks */
+    margin-top:2px;      /* Jarak luar atas */
+}
+
+.ev-info span {              /* Gaya untuk .ev-info span */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+}
+
+.price-chip {                       /* Gaya untuk .price-chip */
+    display:inline-block;           /* Jenis tata letak */
+    padding:0 10px;                 /* Jarak dalam */
+    border-radius:10px;             /* Sudut membulat */
+    border:1.5px solid var(--ink);  /* Garis tepi */
+    background:var(--cream);        /* Latar belakang */
+    font-weight:700;                /* Ketebalan font */
+    color:var(--ink);               /* Warna teks */
+}
+
+.price-chip.free {              /* Gaya untuk .price-chip.free */
+    background:#e9f1e4;         /* Latar belakang */
+    border-color:var(--green);  /* Warna garis tepi */
+    color:var(--green);         /* Warna teks */
+}
+
+.tbl-events td {         /* Gaya untuk .tbl-events td */
+    vertical-align:top;  /* Mengatur vertical-align */
+}
+
+.ev-row {                    /* Gaya untuk .ev-row */
+    display:flex;            /* Jenis tata letak */
+    gap:12px;                /* Jarak antar elemen */
+    align-items:flex-start;  /* Perataan vertikal item flex */
+    min-width:0;             /* Lebar minimum */
+}
+
+.ev-thumb {                       /* Gaya untuk .ev-thumb */
+    width:64px;                   /* Lebar */
+    height:48px;                  /* Tinggi */
+    object-fit:cover;             /* Cara gambar mengisi bingkai */
+    border:2px solid var(--ink);  /* Garis tepi */
+    border-radius:10px;           /* Sudut membulat */
+    background:var(--green);      /* Latar belakang */
+    flex:none;                    /* Pembagian ruang item flex */
+}
+
+.ev-row-text {    /* Gaya untuk .ev-row-text */
+    min-width:0;  /* Lebar minimum */
+}
+
+.ev-row-text small {  /* Gaya untuk .ev-row-text small */
+    display:block;    /* Jenis tata letak */
+}
+
+.ev-facts {          /* Gaya untuk .ev-facts */
+    display:grid;    /* Jenis tata letak */
+    gap:6px;         /* Jarak antar elemen */
+    font-size:14px;  /* Ukuran font */
+}
+
+.ev-facts i {            /* Gaya untuk .ev-facts i */
+    color:var(--green);  /* Warna teks */
+}
+
+.adm aside {                  /* Gaya untuk .adm aside */
+    background:var(--ivory);  /* Latar belakang */
+}
+
+@media(max-width:899px) {      /* Aturan untuk layar (max-width:899px) */
+    .adm aside {               /* Gaya untuk .adm aside */
+        position:sticky;       /* Jenis posisi elemen */
+        top:0;                 /* Mengatur top */
+        z-index:30;            /* Mengatur z-index */
+        flex-wrap:nowrap;      /* Pembungkusan item flex */
+        overflow-x:auto;       /* Perilaku konten berlebih horizontal */
+        scrollbar-width:thin;  /* Mengatur scrollbar-width */
+    }
+    .adm aside a {           /* Gaya untuk .adm aside a */
+        white-space:nowrap;  /* Mengatur white-space */
+    }
+}
+
+@media(min-width:900px) {               /* Aturan untuk layar (min-width:900px) */
+    .adm aside {                        /* Gaya untuk .adm aside */
+        position:sticky;                /* Jenis posisi elemen */
+        top:16px;                       /* Mengatur top */
+        align-self:start;               /* Mengatur align-self */
+        max-height:calc(100vh - 32px);  /* Tinggi maksimum */
+        overflow-y:auto;                /* Mengatur overflow-y */
+    }
+}
+
+@media(min-width:640px) {                     /* Aturan untuk layar (min-width:640px) */
+    .contact-actions {                        /* Gaya untuk .contact-actions */
+        grid-template-columns:repeat(3,1fr);  /* Jumlah dan lebar kolom grid */
+    }
+}
+

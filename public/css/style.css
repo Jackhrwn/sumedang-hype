@@ -1,0 +1,1390 @@
+/* Fungsi file: Stylesheet utama tampilan SUMEDANG HYPE (variabel warna, layout, header, hero, kartu event, dan responsivitas). */
+:root {               /* Gaya untuk :root */
+    --cream:#F5E6D0;  /* Variabel desain --cream */
+    --green:#306525;  /* Variabel desain --green */
+    --red:#922719;    /* Variabel desain --red */
+    --ivory:#FFF8E9;  /* Variabel desain --ivory */
+    --ink:#30271E;    /* Variabel desain --ink */
+    --mute:#625344;   /* Variabel desain --mute */
+    --line:#D8C8B2;   /* Variabel desain --line */
+}
+
+* {                         /* Gaya untuk * */
+    box-sizing:border-box;  /* Perhitungan ukuran kotak */
+}
+
+body {                                                  /* Gaya untuk body */
+    margin:0;                                           /* Jarak luar */
+    background:var(--cream);                            /* Latar belakang */
+    color:var(--ink);                                   /* Warna teks */
+    font:400 16px/1.55 'Plus Jakarta Sans',sans-serif;  /* Pengaturan font lengkap */
+    padding-bottom:110px;                               /* Jarak dalam bawah */
+}
+
+a {                 /* Gaya untuk a */
+    color:inherit;  /* Warna teks */
+}
+
+.wrap {                /* Gaya untuk .wrap */
+    max-width:1100px;  /* Lebar maksimum */
+    margin:auto;       /* Jarak luar */
+    padding:16px;      /* Jarak dalam */
+}
+
+.top {                              /* Gaya untuk .top */
+    display:flex;                   /* Jenis tata letak */
+    justify-content:space-between;  /* Perataan horizontal item flex */
+    align-items:center;             /* Perataan vertikal item flex */
+    max-width:1100px;               /* Lebar maksimum */
+    margin:auto;                    /* Jarak luar */
+    padding:16px;                   /* Jarak dalam */
+}
+
+.brand {                   /* Gaya untuk .brand */
+    display:flex;          /* Jenis tata letak */
+    gap:12px;              /* Jarak antar elemen */
+    align-items:center;    /* Perataan vertikal item flex */
+    text-decoration:none;  /* Dekorasi teks */
+    color:var(--red);      /* Warna teks */
+    font-size:28px;        /* Ukuran font */
+}
+
+.brand span {               /* Gaya untuk .brand span */
+    display:flex;           /* Jenis tata letak */
+    flex-direction:column;  /* Arah item flex */
+    line-height:1.1;        /* Tinggi baris */
+    font-size:20px;         /* Ukuran font */
+}
+
+.brand small {          /* Gaya untuk .brand small */
+    color:var(--mute);  /* Warna teks */
+    font-size:12px;     /* Ukuran font */
+    font-weight:400;    /* Ketebalan font */
+}
+
+.dnav {                  /* Gaya untuk .dnav */
+    display:none;        /* Jenis tata letak */
+    gap:18px;            /* Jarak antar elemen */
+    align-items:center;  /* Perataan vertikal item flex */
+    font-weight:600;     /* Ketebalan font */
+}
+
+.dnav a {                  /* Gaya untuk .dnav a */
+    text-decoration:none;  /* Dekorasi teks */
+}
+
+.card,.panel {                              /* Gaya untuk .card,.panel */
+    background:var(--ivory);                /* Latar belakang */
+    border:2.5px solid var(--ink);          /* Garis tepi */
+    border-radius:18px;                     /* Sudut membulat */
+    box-shadow:0 4px 0 rgba(48,39,30,.15);  /* Bayangan lembut */
+}
+
+.hero {                                    /* Gaya untuk .hero */
+    background:var(--green);               /* Latar belakang */
+    color:var(--ivory);                    /* Warna teks */
+    border:2.5px solid var(--ink);         /* Garis tepi */
+    border-radius:28px;                    /* Sudut membulat */
+    padding:28px;                          /* Jarak dalam */
+    box-shadow:0 6px 0 rgba(48,39,30,.2);  /* Bayangan lembut */
+}
+
+.hero h1 {                           /* Gaya untuk .hero h1 */
+    font-size:clamp(28px,6vw,46px);  /* Ukuran font */
+    margin:.2em 0;                   /* Jarak luar */
+    line-height:1.1;                 /* Tinggi baris */
+}
+
+.hero form {         /* Gaya untuk .hero form */
+    display:flex;    /* Jenis tata letak */
+    gap:8px;         /* Jarak antar elemen */
+    flex-wrap:wrap;  /* Pembungkusan item flex */
+    margin:16px 0;   /* Jarak luar */
+}
+
+.hero input {         /* Gaya untuk .hero input */
+    flex:1;           /* Pembagian ruang item flex */
+    min-width:200px;  /* Lebar minimum */
+    width:auto;       /* Lebar */
+}
+
+.btn,button {                                      /* Gaya untuk .btn,button */
+    display:inline-block;                          /* Jenis tata letak */
+    background:var(--red);                         /* Latar belakang */
+    color:var(--ivory);                            /* Warna teks */
+    border:2.5px solid var(--ink);                 /* Garis tepi */
+    border-radius:16px;                            /* Sudut membulat */
+    padding:10px 20px;                             /* Jarak dalam */
+    font:600 15px 'Plus Jakarta Sans',sans-serif;  /* Pengaturan font lengkap */
+    text-decoration:none;                          /* Dekorasi teks */
+    cursor:pointer;                                /* Bentuk kursor */
+    box-shadow:0 3px 0 rgba(48,39,30,.25);         /* Bayangan lembut */
+    transition:transform .15s ease,box-shadow .15s ease,background-color .2s ease,color .2s ease,filter .2s ease;  /* Transisi konsisten untuk seluruh tombol */
+    -webkit-tap-highlight-color:transparent;       /* Hilangkan kilatan biru saat disentuh di mobile */
+    touch-action:manipulation;                     /* Cegah zoom ganda saat tombol ditekan cepat */
+}
+
+.btn.alt {                    /* Gaya untuk .btn.alt */
+    background:var(--ivory);  /* Latar belakang */
+    color:var(--ink);         /* Warna teks */
+}
+
+.btn.sm {              /* Gaya untuk .btn.sm */
+    padding:6px 14px;  /* Jarak dalam */
+    font-size:14px;    /* Ukuran font */
+}
+
+/* Respons visual saat kursor berada di atas tombol (bukan pada tombol khusus ikon). */
+.btn:hover,                                        /* Tombol utama saat kursor di atasnya */
+button:not(.pw-toggle):not(.flash-close):hover {   /* Tombol umum saat kursor di atasnya (kecuali tombol khusus) */
+    transform:translateY(-2px);                    /* Tombol sedikit terangkat */
+    box-shadow:0 5px 0 rgba(48,39,30,.25);         /* Bayangan ikut terangkat */
+    filter:brightness(1.04);                       /* Warna sedikit lebih terang */
+}
+
+/* Respons saat tombol ditekan, termasuk di perangkat touchscreen. */
+.btn:active,                                       /* Tombol utama saat ditekan */
+button:not(.pw-toggle):not(.flash-close):active {  /* Tombol umum saat ditekan (kecuali tombol khusus) */
+    transform:translateY(1px) scale(.99);          /* Tombol tertekan ke bawah */
+    box-shadow:0 1px 0 rgba(48,39,30,.25);         /* Bayangan memendek */
+    filter:brightness(.97);                        /* Warna sedikit lebih gelap */
+}
+
+/* Tombol yang dinonaktifkan harus terlihat jelas tidak dapat dipakai. */
+.btn:disabled,                  /* Tombol utama dinonaktifkan */
+.btn.is-disabled,               /* Tombol utama berkelas is-disabled */
+.btn[aria-disabled="true"],     /* Tombol utama dengan atribut aria-disabled */
+button:disabled,                /* Tombol umum dinonaktifkan */
+button.is-disabled,             /* Tombol umum berkelas is-disabled */
+button[aria-disabled="true"] {  /* Tombol umum dengan atribut aria-disabled */
+    opacity:.55;                /* Redupkan tombol */
+    cursor:not-allowed;         /* Kursor menunjukkan tombol tidak aktif */
+    transform:none;             /* Batalkan efek angkat */
+    box-shadow:none;            /* Batalkan bayangan */
+    filter:grayscale(.25);      /* Sedikit mengurangi warna */
+    pointer-events:none;        /* Cegah klik berulang */
+}
+
+/* Indikator loading pada tombol: teks/ikon disembunyikan, spinner ditampilkan. */
+.btn.is-loading,                   /* Tombol utama dalam keadaan loading */
+button.is-loading {                /* Tombol umum dalam keadaan loading */
+    position:relative;             /* Tempat spinner */
+    color:transparent!important;   /* Sembunyikan teks lama */
+    pointer-events:none;           /* Cegah klik ganda */
+    cursor:progress;               /* Tunjukkan proses berjalan */
+    transform:none;                /* Jangan bergeser saat loading */
+}
+
+.btn.is-loading::after,                              /* Pseudo-element spinner untuk tombol utama yang loading */
+button.is-loading::after {                           /* Pseudo-element spinner untuk tombol umum yang loading */
+    content:"";                                      /* Spinner dibuat lewat pseudo-element */
+    position:absolute;                               /* Posisi di tengah tombol */
+    top:50%;                                         /* Tengah vertikal */
+    left:50%;                                        /* Tengah horizontal */
+    width:18px;                                      /* Ukuran spinner */
+    height:18px;                                     /* Ukuran spinner */
+    margin:-9px 0 0 -9px;                            /* Koreksi titik tengah */
+    border:2.5px solid var(--ivory);                 /* Warna spinner mengikuti latar merah */
+    border-top-color:transparent;                    /* Bagian atas transparan agar terlihat berputar */
+    border-radius:50%;                               /* Spinner bulat */
+    animation:spin .7s linear infinite;              /* Animasi berputar */
+}
+
+.btn.alt.is-loading::after,            /* Spinner tombol utama beralt dengan latar terang */
+button.btn.alt.is-loading::after {     /* Spinner tombol umum beralt dengan latar terang */
+    border-color:var(--ink);           /* Spinner gelap pada tombol latar terang */
+    border-top-color:transparent;      /* Bagian atas transparan */
+}
+
+.btn.sm.is-loading::after {            /* Spinner lebih kecil untuk tombol utama ukuran sm */
+    width:14px;                        /* Spinner lebih kecil untuk tombol kecil */
+    height:14px;                       /* Spinner lebih kecil untuk tombol kecil */
+    margin:-7px 0 0 -7px;              /* Koreksi titik tengah */
+    border-width:2px;                  /* Garis spinner lebih tipis */
+}
+
+/* Beri tahu bahwa form sedang dikirim tanpa mengubah data di dalamnya. */
+form[aria-busy="true"] {  /* Form yang sedang sibuk diproses */
+    cursor:progress;  /* Kursor menunjukkan proses */
+}
+
+input,select,textarea {             /* Gaya untuk input,select,textarea */
+    width:100%;                     /* Lebar */
+    background:var(--ivory);        /* Latar belakang */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:14px;             /* Sudut membulat */
+    padding:10px 14px;              /* Jarak dalam */
+    font:inherit;                   /* Pengaturan font lengkap */
+    color:var(--ink);               /* Warna teks */
+}
+
+label {                 /* Gaya untuk label */
+    display:block;      /* Jenis tata letak */
+    font-weight:600;    /* Ketebalan font */
+    margin:12px 0 4px;  /* Jarak luar */
+}
+
+:focus-visible {                   /* Gaya untuk :focus-visible */
+    outline:3px solid var(--red);  /* Garis fokus */
+    outline-offset:2px;            /* Jarak garis fokus */
+}
+
+.grid {                         /* Gaya untuk .grid */
+    display:grid;               /* Jenis tata letak */
+    gap:18px;                   /* Jarak antar elemen */
+    grid-template-columns:1fr;  /* Jumlah dan lebar kolom grid */
+}
+
+h2 {                     /* Gaya untuk h2 */
+    margin:32px 0 12px;  /* Jarak luar */
+}
+
+.ev {                      /* Gaya untuk .ev */
+    text-decoration:none;  /* Dekorasi teks */
+    overflow:hidden;       /* Perilaku konten berlebih */
+    display:block;         /* Jenis tata letak */
+    transition:transform .18s ease,box-shadow .18s ease;  /* Transisi saat kartu disentuh */
+}
+
+.ev:hover {                                  /* Kartu event saat di-hover */
+    transform:translateY(-3px);              /* Kartu terangkat */
+    box-shadow:0 8px 0 rgba(48,39,30,.18);   /* Bayangan lebih tegas */
+}
+
+.ev:active {                 /* Kartu event saat ditekan */
+    transform:translateY(0) scale(.995);  /* Efek tekan halus */
+    box-shadow:0 3px 0 rgba(48,39,30,.18);/* Bayangan memendek */
+}
+
+.ev img {                                  /* Gaya untuk .ev img */
+    width:100%;                            /* Lebar */
+    aspect-ratio:4/3;                      /* Rasio lebar-tinggi */
+    object-fit:cover;                      /* Cara gambar mengisi bingkai */
+    border-bottom:2.5px solid var(--ink);  /* Garis tepi bawah */
+    display:block;                         /* Jenis tata letak */
+}
+
+.pad {             /* Gaya untuk .pad */
+    padding:14px;  /* Jarak dalam */
+}
+
+.ev h3 {               /* Gaya untuk .ev h3 */
+    margin:8px 0 4px;  /* Jarak luar */
+    font-size:18px;    /* Ukuran font */
+}
+
+.meta {                 /* Gaya untuk .meta */
+    color:var(--mute);  /* Warna teks */
+    font-size:14px;     /* Ukuran font */
+    margin:0 0 10px;    /* Jarak luar */
+}
+
+.badge {                          /* Gaya untuk .badge */
+    display:inline-block;         /* Jenis tata letak */
+    background:var(--cream);      /* Latar belakang */
+    border:2px solid var(--ink);  /* Garis tepi */
+    border-radius:20px;           /* Sudut membulat */
+    padding:1px 10px;             /* Jarak dalam */
+    font-size:12px;               /* Ukuran font */
+    font-weight:600;              /* Ketebalan font */
+}
+
+.badge.demo {            /* Gaya untuk .badge.demo */
+    background:#f3d9a0;  /* Latar belakang */
+}
+
+.s-pending {             /* Gaya untuk .s-pending */
+    background:#f3d9a0;  /* Latar belakang */
+}
+
+.s-approved {            /* Gaya untuk .s-approved */
+    background:#b7dcc9;  /* Latar belakang */
+}
+
+.s-revision {            /* Gaya untuk .s-revision */
+    background:#f0c4a8;  /* Latar belakang */
+}
+
+.s-rejected {            /* Gaya untuk .s-rejected */
+    background:#e8b4ae;  /* Latar belakang */
+}
+
+.cats {                                   /* Gaya untuk .cats */
+    display:grid;                         /* Jenis tata letak */
+    grid-template-columns:repeat(2,1fr);  /* Jumlah dan lebar kolom grid */
+    gap:12px;                             /* Jarak antar elemen */
+}
+
+.cats a {                  /* Gaya untuk .cats a */
+    position:relative;     /* Tempat penanda kategori aktif */
+    display:flex;          /* Jenis tata letak */
+    gap:10px;              /* Jarak antar elemen */
+    align-items:center;    /* Perataan vertikal item flex */
+    padding:12px;          /* Jarak dalam */
+    text-decoration:none;  /* Dekorasi teks */
+    font-weight:600;       /* Ketebalan font */
+    transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,color .2s ease;  /* Transisi saat hover/aktif */
+    -webkit-tap-highlight-color:transparent;  /* Hilangkan kilatan saat disentuh */
+}
+
+.cats a:hover {                                      /* Saat kursor di atas kategori */
+    background:#fffdf8;                              /* Latar sedikit lebih terang */
+    transform:translateY(-2px);                      /* Kartu terangkat */
+    box-shadow:0 7px 0 rgba(48,39,30,.18);           /* Bayangan lebih tegas */
+}
+
+.cats a:active {                     /* Saat kategori ditekan */
+    transform:translateY(1px) scale(.99);  /* Efek tombol tertekan */
+    box-shadow:0 2px 0 rgba(48,39,30,.18); /* Bayangan memendek */
+}
+
+.cats a.is-active,                   /* Kategori aktif di menu kategori */
+.cats a[aria-current="true"] {       /* Kategori yang sedang dipilih */
+    background:var(--green);         /* Warna hijau agar jelas aktif */
+    color:var(--ivory);              /* Teks kontras */
+    border-color:var(--ink);         /* Tetap mengikuti gaya kartu */
+    box-shadow:0 0 0 3px rgba(48,101,37,.18),0 4px 0 rgba(48,39,30,.18);  /* Ring fokus dan bayangan */
+    transform:translateY(-1px);      /* Sedikit terangkat */
+}
+
+.cats a.is-active::after,              /* Pseudo-element penanda kategori aktif */
+.cats a[aria-current="true"]::after {  /* Penanda centang kecil pada kategori aktif */
+    content:"\2713";                   /* Karakter centang */
+    position:absolute;                 /* Posisi di sudut kanan atas */
+    top:5px;                           /* Jarak dari atas */
+    right:8px;                         /* Jarak dari kanan */
+    font-size:12px;                    /* Ukuran centang */
+    line-height:1;                     /* Tinggi baris rapat */
+    font-weight:800;                   /* Centang tebal */
+}
+
+.cats i {                /* Gaya untuk .cats i */
+    font-size:22px;      /* Ukuran font */
+    color:var(--green);  /* Warna teks */
+}
+
+.cats a.is-active i,              /* Ikon kategori yang sedang aktif */
+.cats a[aria-current="true"] i {  /* Ikon kategori aktif ikut berwarna terang */
+    color:var(--ivory);           /* Warna ikon kontras */
+}
+
+.cat-hint {              /* Petunjuk singkat di bawah kategori */
+    margin:10px 0 0;     /* Jarak luar */
+}
+
+/* Panel hasil penyaringan kategori di halaman Home. */
+.cat-results {                                      /* Panel hasil kategori */
+    margin:16px 0 8px;                              /* Jarak luar */
+    padding:18px;                                   /* Jarak dalam */
+    border:2.5px solid var(--ink);                  /* Garis tepi konsisten */
+    border-radius:20px;                             /* Sudut membulat */
+    background:var(--ivory);                        /* Latar panel */
+    box-shadow:0 4px 0 rgba(48,39,30,.15);          /* Bayangan lembut */
+    animation:fadeUp .25s ease both;                /* Muncul halus saat dipilih */
+}
+
+.cat-results[hidden] {  /* Panel tidak ditampilkan sebelum kategori dipilih */
+    display:none;       /* Sembunyikan panel */
+}
+
+.cat-results-head {                     /* Baris judul dan tombol lihat semua */
+    display:flex;                       /* Tata letak horizontal */
+    align-items:center;                 /* Rata vertikal */
+    justify-content:space-between;      /* Pisahkan judul dan tombol */
+    gap:12px;                           /* Jarak antar elemen */
+    flex-wrap:wrap;                     /* Aman di layar sempit */
+    margin-bottom:12px;                 /* Jarak ke daftar event */
+}
+
+.cat-results-head h2 {     /* Judul hasil kategori */
+    margin:0;              /* Hapus margin bawaan */
+    font-size:22px;        /* Ukuran judul */
+}
+
+.cat-results .grid {       /* Grid event di dalam panel hasil */
+    margin-top:4px;        /* Jarak kecil dari judul */
+}
+
+.cat-loading {                          /* Status memuat daftar event kategori */
+    display:flex;                       /* Tata letak horizontal */
+    align-items:center;                 /* Rata vertikal */
+    justify-content:center;             /* Pusatkan isi */
+    gap:10px;                           /* Jarak spinner dan teks */
+    padding:28px 12px;                  /* Ruang status */
+    color:var(--mute);                  /* Warna teks lembut */
+    font-weight:600;                    /* Teks tegas */
+}
+
+.cat-empty {              /* Kotak ketika kategori tidak punya event */
+    max-width:none;       /* Ikuti lebar panel */
+    box-shadow:none;      /* Tidak perlu bayangan tambahan */
+}
+
+.flash {                            /* Gaya untuk .flash */
+    padding:12px 16px;              /* Jarak dalam */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:14px;             /* Sudut membulat */
+    margin-bottom:12px;             /* Jarak luar bawah */
+    background:#b7dcc9;             /* Latar belakang */
+}
+
+.flash.err {             /* Gaya untuk .flash.err */
+    background:#e8b4ae;  /* Latar belakang */
+}
+
+.form {               /* Gaya untuk .form */
+    max-width:640px;  /* Lebar maksimum */
+    padding:20px;     /* Jarak dalam */
+}
+
+table {                        /* Gaya untuk table */
+    width:100%;                /* Lebar */
+    border-collapse:collapse;  /* Mengatur border-collapse */
+    background:var(--ivory);   /* Latar belakang */
+}
+
+td,th {                                   /* Gaya untuk td,th */
+    padding:8px;                          /* Jarak dalam */
+    border-bottom:1px solid var(--line);  /* Garis tepi bawah */
+    text-align:left;                      /* Perataan teks */
+    font-size:14px;                       /* Ukuran font */
+}
+
+.scroll {             /* Gaya untuk .scroll */
+    overflow-x:auto;  /* Perilaku konten berlebih horizontal */
+}
+
+.foot {                 /* Gaya untuk .foot */
+    max-width:1100px;   /* Lebar maksimum */
+    margin:40px auto;   /* Jarak luar */
+    padding:16px;       /* Jarak dalam */
+    color:var(--mute);  /* Warna teks */
+}
+
+.foot a {                              /* Tautan footer */
+    display:inline-block;              /* Agar transform bekerja */
+    transition:color .2s,transform .15s;/* Transisi interaksi */
+}
+
+.foot a:hover {           /* Tautan footer saat di-hover */
+    color:var(--red);     /* Warna aksen */
+    transform:translateY(-1px);  /* Sedikit terangkat */
+}
+
+.foot a:active {          /* Tautan footer saat ditekan */
+    transform:scale(.96); /* Efek tekan */
+}
+
+.bnav {                                               /* Gaya untuk .bnav */
+    position:fixed;                                   /* Jenis posisi elemen */
+    left:12px;                                        /* Jarak dari kiri */
+    right:12px;                                       /* Jarak dari kanan */
+    bottom:calc(12px + env(safe-area-inset-bottom));  /* Jarak dari bawah */
+    display:flex;                                     /* Jenis tata letak */
+    background:var(--ivory);                          /* Latar belakang */
+    border:2.5px solid var(--ink);                    /* Garis tepi */
+    border-radius:26px;                               /* Sudut membulat */
+    overflow:hidden;                                  /* Perilaku konten berlebih */
+    box-shadow:0 4px 0 rgba(48,39,30,.2);             /* Bayangan lembut */
+    max-width:520px;                                  /* Lebar maksimum */
+    margin:auto;                                      /* Jarak luar */
+}
+
+.bnav a {                  /* Gaya untuk .bnav a */
+    flex:1;                /* Pembagian ruang item flex */
+    text-align:center;     /* Perataan teks */
+    text-decoration:none;  /* Dekorasi teks */
+    font-size:12px;        /* Ukuran font */
+    font-weight:600;       /* Ketebalan font */
+    padding:8px 0;         /* Jarak dalam */
+}
+
+.bnav i {            /* Gaya untuk .bnav i */
+    display:block;   /* Jenis tata letak */
+    font-size:20px;  /* Ukuran font */
+}
+
+.bnav a.on {                /* Gaya untuk .bnav a.on */
+    background:var(--red);  /* Latar belakang */
+    color:var(--ivory);     /* Warna teks */
+}
+
+@media(min-width:700px) {                     /* Aturan untuk layar (min-width:700px) */
+    .grid {                                   /* Gaya untuk .grid */
+        grid-template-columns:repeat(2,1fr);  /* Jumlah dan lebar kolom grid */
+    }
+    .cats {                                   /* Gaya untuk .cats */
+        grid-template-columns:repeat(4,1fr);  /* Jumlah dan lebar kolom grid */
+    }
+}
+
+@media(min-width:980px) {                     /* Aturan untuk layar (min-width:980px) */
+    .grid {                                   /* Gaya untuk .grid */
+        grid-template-columns:repeat(3,1fr);  /* Jumlah dan lebar kolom grid */
+    }
+    .dnav {            /* Gaya untuk .dnav */
+        display:flex;  /* Jenis tata letak */
+    }
+    .bnav {            /* Gaya untuk .bnav */
+        display:none;  /* Jenis tata letak */
+    }
+    body {                 /* Gaya untuk body */
+        padding-bottom:0;  /* Jarak dalam bawah */
+    }
+}
+
+.adm {             /* Gaya untuk .adm */
+    display:grid;  /* Jenis tata letak */
+    gap:16px;      /* Jarak antar elemen */
+}
+
+.adm aside {              /* Gaya untuk .adm aside */
+    padding:12px;         /* Jarak dalam */
+    display:flex;         /* Jenis tata letak */
+    flex-wrap:wrap;       /* Pembungkusan item flex */
+    gap:8px;              /* Jarak antar elemen */
+    align-content:start;  /* Perataan konten flex/grid */
+}
+
+.adm aside a {                     /* Gaya untuk .adm aside a */
+    text-decoration:none;          /* Dekorasi teks */
+    font-weight:600;               /* Ketebalan font */
+    padding:6px 12px;              /* Jarak dalam */
+    border-radius:12px;            /* Sudut membulat */
+    border:2px solid var(--line);  /* Garis tepi */
+    transition:background .2s,color .2s,border-color .2s,transform .15s;  /* Transisi menu admin */
+    -webkit-tap-highlight-color:transparent;  /* Hilangkan kilatan di mobile */
+}
+
+.adm aside a:hover {                 /* Menu admin saat di-hover */
+    background:var(--cream);         /* Latar berubah */
+    border-color:var(--ink);         /* Garis tegas */
+    transform:translateX(2px);       /* Geser kecil */
+}
+
+.adm aside a:active {          /* Menu admin saat ditekan */
+    transform:scale(.97);      /* Efek tekan */
+}
+
+.adm aside a.on {             /* Gaya untuk .adm aside a.on */
+    background:var(--red);    /* Latar belakang */
+    color:var(--ivory);       /* Warna teks */
+    border-color:var(--ink);  /* Warna garis tepi */
+}
+
+.adm aside a.on:hover {       /* Menu admin aktif tetap merah */
+    background:var(--red);    /* Pertahankan warna */
+}
+
+.stats {                                  /* Gaya untuk .stats */
+    display:grid;                         /* Jenis tata letak */
+    grid-template-columns:repeat(2,1fr);  /* Jumlah dan lebar kolom grid */
+    gap:12px;                             /* Jarak antar elemen */
+}
+
+.stat {            /* Gaya untuk .stat */
+    padding:14px;  /* Jarak dalam */
+}
+
+.stat b {            /* Gaya untuk .stat b */
+    font-size:28px;  /* Ukuran font */
+    display:block;   /* Jenis tata letak */
+}
+
+.cal-shell {           /* Pembungkus kalender untuk overlay loading */
+    position:relative;  /* Tempat overlay */
+}
+
+.cal {                                    /* Gaya untuk .cal */
+    display:grid;                         /* Jenis tata letak */
+    grid-template-columns:repeat(7,1fr);  /* Jumlah dan lebar kolom grid */
+    gap:4px;                              /* Jarak antar elemen */
+    text-align:center;                    /* Perataan teks */
+    animation:calIn .25s ease both;       /* Transisi halus saat bulan berganti */
+}
+
+.cal-shell.is-leaving .cal,    /* Kalender shell saat transisi keluar */
+.cal.is-leaving {              /* Saat kalender akan berpindah bulan */
+    opacity:.45;               /* Redupkan sementara */
+    transform:translateY(-4px);/* Geser sedikit ke atas */
+    transition:opacity .15s ease,transform .15s ease;  /* Transisi keluar */
+}
+
+.cal a,.cal span {                 /* Gaya untuk .cal a,.cal span */
+    padding:10px 0;                /* Jarak dalam */
+    border:2px solid var(--line);  /* Garis tepi */
+    border-radius:10px;            /* Sudut membulat */
+    text-decoration:none;          /* Dekorasi teks */
+    background:var(--ivory);       /* Latar belakang */
+}
+
+.cal a {                   /* Tanggal yang dapat dipilih */
+    position:relative;     /* Tempat titik penanda event */
+    transition:transform .15s ease,box-shadow .15s ease,background-color .2s ease,color .2s ease,border-color .2s ease;  /* Transisi interaksi */
+    -webkit-tap-highlight-color:transparent;  /* Hilangkan kilatan di mobile */
+}
+
+.cal a:hover {                                  /* Saat kursor di atas tanggal */
+    background:var(--cream);                    /* Latar berubah */
+    border-color:var(--ink);                    /* Garis lebih tegas */
+    transform:translateY(-2px);                 /* Tanggal terangkat */
+    box-shadow:0 3px 0 rgba(48,39,30,.18);      /* Bayangan kecil */
+}
+
+.cal a:active {           /* Saat tanggal ditekan */
+    transform:scale(.92); /* Efek tekan */
+}
+
+.cal .head {          /* Gaya untuk .cal .head */
+    border:0;         /* Garis tepi */
+    background:none;  /* Latar belakang */
+    font-weight:800;  /* Ketebalan font */
+}
+
+.cal .has {                   /* Gaya untuk .cal .has */
+    border-color:var(--ink);  /* Warna garis tepi */
+    font-weight:800;          /* Ketebalan font */
+    background:#b7dcc9;       /* Latar belakang */
+}
+
+.cal .has:hover {                 /* Tanggal dengan event saat di-hover */
+    background:#a8d3bd;           /* Hijau sedikit lebih gelap */
+}
+
+.cal .sel {                   /* Gaya untuk .cal .sel */
+    background:var(--red);    /* Latar belakang */
+    color:var(--ivory);       /* Warna teks */
+    border-color:var(--ink);  /* Warna garis tepi */
+    font-weight:800;          /* Tanggal terpilih lebih tegas */
+    box-shadow:0 0 0 3px rgba(146,39,25,.2);  /* Ring penanda tanggal aktif */
+}
+
+.cal .sel:hover {             /* Tanggal aktif tetap merah saat di-hover */
+    background:var(--red);    /* Pertahankan warna aktif */
+    color:var(--ivory);       /* Pertahankan teks terang */
+}
+
+.cal .cal-dot {                       /* Titik penanda tanggal memiliki event */
+    position:absolute;                /* Posisi di bawah angka tanggal */
+    left:50%;                         /* Tengah horizontal */
+    bottom:4px;                       /* Jarak dari bawah */
+    width:5px;                        /* Ukuran titik */
+    height:5px;                       /* Ukuran titik */
+    margin-left:-2.5px;               /* Koreksi titik tengah */
+    border-radius:50%;                /* Titik bulat */
+    background:var(--green);          /* Warna hijau */
+    pointer-events:none;              /* Tidak mengganggu klik */
+}
+
+.cal .sel .cal-dot {          /* Titik event pada tanggal terpilih */
+    background:var(--ivory);  /* Kontras dengan latar merah */
+}
+
+.cal-loading {                          /* Overlay saat kalender berpindah bulan */
+    position:absolute;                  /* Menutupi area kalender */
+    inset:0;                            /* Penuhi pembungkus */
+    display:flex;                       /* Tata letak horizontal */
+    align-items:center;                 /* Rata vertikal */
+    justify-content:center;             /* Pusatkan isi */
+    gap:10px;                           /* Jarak spinner dan teks */
+    z-index:2;                          /* Di atas tanggal */
+    background:rgba(245,230,208,.88);   /* Latar transparan */
+    border-radius:16px;                 /* Ikuti sudut kalender */
+    color:var(--mute);                  /* Warna teks */
+    font-weight:600;                    /* Teks tegas */
+    backdrop-filter:blur(1px);          /* Sedikit blur agar fokus */
+}
+
+.cal-loading[hidden] {  /* Overlay tidak tampil saat tidak digunakan */
+    display:none;       /* Sembunyikan */
+}
+
+.cal-toolbar .row {       /* Baris navigasi bulan */
+    justify-content:space-between;  /* Sebar tombol dan judul */
+}
+
+.cal-month {              /* Nama bulan yang sedang ditampilkan */
+    flex:1 1 auto;        /* Ambil ruang tersisa */
+    text-align:center;    /* Pusatkan teks */
+    font-size:18px;       /* Ukuran jelas */
+}
+
+.day-heading {                     /* Judul tanggal terpilih dan jumlah event */
+    display:flex;                  /* Tata letak horizontal */
+    align-items:center;            /* Rata vertikal */
+    gap:10px;                      /* Jarak antar elemen */
+    flex-wrap:wrap;                /* Aman di layar sempit */
+}
+
+.day-heading h2 {     /* Judul tanggal */
+    margin:24px 0 8px;/* Jarak luar */
+}
+
+.day-heading .badge { /* Badge jumlah event */
+    margin-top:16px;  /* Sejajarkan dengan judul */
+}
+
+.day-empty {                        /* Status tanggal tanpa event */
+    display:flex;                   /* Tata letak horizontal */
+    align-items:center;             /* Rata vertikal */
+    gap:8px;                        /* Jarak ikon dan teks */
+}
+
+#day-events {                       /* Daftar event pada tanggal terpilih */
+    animation:fadeUp .25s ease both;/* Muncul halus setelah tanggal dipilih */
+}
+
+.row {                   /* Gaya untuk .row */
+    display:flex;        /* Jenis tata letak */
+    gap:8px;             /* Jarak antar elemen */
+    flex-wrap:wrap;      /* Pembungkusan item flex */
+    align-items:center;  /* Perataan vertikal item flex */
+}
+
+@media(min-width:900px) {                 /* Aturan untuk layar (min-width:900px) */
+    .adm {                                /* Gaya untuk .adm */
+        grid-template-columns:200px 1fr;  /* Jumlah dan lebar kolom grid */
+    }
+    .adm aside {                /* Gaya untuk .adm aside */
+        flex-direction:column;  /* Arah item flex */
+    }
+    .stats {                                  /* Gaya untuk .stats */
+        grid-template-columns:repeat(3,1fr);  /* Jumlah dan lebar kolom grid */
+    }
+}
+
+
+/* Spinner umum untuk loading tombol, kategori, dan kalender. */
+.spinner {                               /* Indikator loading berbentuk cincin */
+    display:inline-block;                /* Agar bisa sejajar teks */
+    width:20px;                          /* Ukuran spinner */
+    height:20px;                         /* Ukuran spinner */
+    border:3px solid var(--line);        /* Warna dasar */
+    border-top-color:var(--red);         /* Bagian berputar */
+    border-radius:50%;                   /* Bentuk bulat */
+    animation:spin .7s linear infinite;  /* Animasi berputar */
+    flex:none;                           /* Jangan menyusut */
+}
+
+/* Notifikasi ringan untuk aksi yang tidak memuat ulang halaman (mis. bagikan tautan). */
+.toast-stack {                                      /* Wadah notifikasi */
+    position:fixed;                                 /* Tetap terlihat */
+    right:16px;                                     /* Jarak kanan */
+    bottom:calc(16px + env(safe-area-inset-bottom));/* Jarak bawah aman */
+    z-index:1000;                                   /* Di atas konten */
+    display:flex;                                   /* Susun vertikal */
+    flex-direction:column;                          /* Notifikasi baru di bawah */
+    gap:8px;                                        /* Jarak antar notifikasi */
+    max-width:min(360px,calc(100vw - 32px));        /* Batasi lebar */
+    pointer-events:none;                            /* Tidak menghalangi klik */
+}
+
+.toast {                                    /* Kartu notifikasi */
+    background:var(--green);                /* Warna sukses */
+    color:var(--ivory);                     /* Teks terang */
+    border:2px solid var(--ink);            /* Garis konsisten */
+    border-radius:14px;                     /* Sudut membulat */
+    padding:10px 14px;                      /* Jarak dalam */
+    box-shadow:0 4px 0 rgba(48,39,30,.22);  /* Bayangan */
+    font-size:14px;                         /* Ukuran teks */
+    font-weight:600;                        /* Teks tegas */
+    animation:toastIn .2s ease both;        /* Muncul halus */
+    transition:opacity .2s ease,transform .2s ease;  /* Transisi saat hilang */
+    pointer-events:auto;                    /* Bisa ditutup/diabaikan */
+}
+
+.toast.err {              /* Notifikasi gagal */
+    background:var(--red);/* Warna merah */
+}
+
+.toast.is-hidden {           /* Notifikasi akan disembunyikan */
+    opacity:0;               /* Transparan */
+    transform:translateY(8px);/* Turun sedikit */
+}
+
+@media(max-width:699px) {                        /* Di mobile bottom nav menempati bawah */
+    .toast-stack {                               /* Wadah notifikasi */
+        bottom:calc(100px + env(safe-area-inset-bottom));  /* Hindari bottom nav */
+    }
+}
+
+@keyframes spin {    /* Animasi spinner */
+    to {             /* Keadaan akhir */
+        transform:rotate(360deg);  /* Putar penuh */
+    }
+}
+
+@keyframes calIn {               /* Animasi masuk kalender */
+    from {                       /* Keadaan awal */
+        opacity:.35;             /* Mulai transparan */
+        transform:translateY(6px);/* Mulai sedikit ke bawah */
+    }
+    to {                 /* Keadaan akhir */
+        opacity:1;       /* Tampil penuh */
+        transform:none;  /* Posisi normal */
+    }
+}
+
+@keyframes toastIn {             /* Animasi masuk notifikasi */
+    from {                       /* Keadaan awal */
+        opacity:0;               /* Transparan */
+        transform:translateY(10px);  /* Dari bawah */
+    }
+    to {                 /* Keadaan akhir */
+        opacity:1;       /* Tampil */
+        transform:none;  /* Posisi normal */
+    }
+}
+
+@keyframes fadeUp {                 /* Gaya untuk @keyframes fadeUp */
+    from {                          /* Gaya untuk from */
+        opacity:0;                  /* Mengatur opacity */
+        transform:translateY(6px);  /* Mengatur transform */
+    }
+    to {                 /* Gaya untuk to */
+        opacity:1;       /* Mengatur opacity */
+        transform:none;  /* Mengatur transform */
+    }
+}
+
+.wrap {                               /* Gaya untuk .wrap */
+    animation:fadeUp .25s ease both;  /* Mengatur animation */
+}
+
+@media(prefers-reduced-motion:reduce) {  /* Aturan untuk layar (prefers-reduced-motion:reduce) */
+    * {                                  /* Gaya untuk * */
+        animation:none!important;        /* Mengatur animation */
+        transition:none!important;       /* Mengatur transition */
+    }
+}
+
+.logo {                  /* Gaya untuk .logo */
+    height:48px;         /* Tinggi */
+    width:auto;          /* Lebar */
+    max-width:170px;     /* Lebar maksimum */
+    object-fit:contain;  /* Cara gambar mengisi bingkai */
+    display:block;       /* Jenis tata letak */
+}
+
+.logo-sm {        /* Gaya untuk .logo-sm */
+    height:36px;  /* Tinggi */
+}
+
+.logo-fallback {     /* Gaya untuk .logo-fallback */
+    font-size:28px;  /* Ukuran font */
+}
+
+.dnav {       /* Gaya untuk .dnav */
+    gap:6px;  /* Jarak antar elemen */
+}
+
+.dnav .nav-link {                                        /* Gaya untuk .dnav .nav-link */
+    position:relative;                                   /* Jenis posisi elemen */
+    padding:8px 14px;                                    /* Jarak dalam */
+    border-radius:14px;                                  /* Sudut membulat */
+    color:var(--ink);                                    /* Warna teks */
+    transition:background .2s,color .2s,transform .15s;  /* Mengatur transition */
+}
+
+.dnav .nav-link::after {        /* Gaya untuk .dnav .nav-link::after */
+    content:"";                 /* Konten pseudo-elemen */
+    position:absolute;          /* Jenis posisi elemen */
+    left:14px;                  /* Jarak dari kiri */
+    right:14px;                 /* Jarak dari kanan */
+    bottom:3px;                 /* Jarak dari bawah */
+    height:3px;                 /* Tinggi */
+    border-radius:3px;          /* Sudut membulat */
+    background:var(--red);      /* Latar belakang */
+    transform:scaleX(0);        /* Mengatur transform */
+    transition:transform .25s;  /* Mengatur transition */
+}
+
+.dnav .nav-link:hover {          /* Gaya untuk .dnav .nav-link:hover */
+    background:var(--ivory);     /* Latar belakang */
+    transform:translateY(-1px);  /* Mengatur transform */
+}
+
+.dnav .nav-link:hover::after {  /* Gaya untuk .dnav .nav-link:hover::after */
+    transform:scaleX(1);        /* Mengatur transform */
+}
+
+.dnav .nav-link:active {   /* Gaya untuk .dnav .nav-link:active */
+    transform:scale(.95);  /* Mengatur transform */
+}
+
+.dnav .nav-link.is-active {  /* Gaya untuk .dnav .nav-link.is-active */
+    background:var(--red);   /* Latar belakang */
+    color:var(--ivory);      /* Warna teks */
+}
+
+.dnav .nav-link.is-active::after {  /* Gaya untuk .dnav .nav-link.is-active::after */
+    background:var(--ivory);        /* Latar belakang */
+    transform:scaleX(1);            /* Mengatur transform */
+}
+
+.bnav a {                                                /* Gaya untuk .bnav a */
+    transition:background .2s,color .2s,transform .15s;  /* Mengatur transition */
+}
+
+.bnav a:hover {               /* Gaya untuk .bnav a:hover */
+    background:var(--cream);  /* Latar belakang */
+}
+
+.bnav a:active {           /* Gaya untuk .bnav a:active */
+    transform:scale(.94);  /* Mengatur transform */
+}
+
+.bnav a.on:hover {          /* Gaya untuk .bnav a.on:hover */
+    background:var(--red);  /* Latar belakang */
+}
+
+.foot-brand {            /* Gaya untuk .foot-brand */
+    display:flex;        /* Jenis tata letak */
+    align-items:center;  /* Perataan vertikal item flex */
+    gap:10px;            /* Jarak antar elemen */
+}
+
+.credit {                              /* Gaya untuk .credit */
+    margin-top:16px;                   /* Jarak luar atas */
+    padding-top:12px;                  /* Mengatur padding-top */
+    border-top:1px solid var(--line);  /* Mengatur border-top */
+    font-size:14px;                    /* Ukuran font */
+    color:var(--mute);                 /* Warna teks */
+}
+
+.flash {                            /* Gaya untuk .flash */
+    display:flex;                   /* Jenis tata letak */
+    gap:12px;                       /* Jarak antar elemen */
+    align-items:flex-start;         /* Perataan vertikal item flex */
+    justify-content:space-between;  /* Perataan horizontal item flex */
+}
+
+.flash span {  /* Gaya untuk .flash span */
+    flex:1;    /* Pembagian ruang item flex */
+}
+
+.flash-close {               /* Gaya untuk .flash-close */
+    background:transparent;  /* Latar belakang */
+    border:0;                /* Garis tepi */
+    box-shadow:none;         /* Bayangan lembut */
+    padding:2px 6px;         /* Jarak dalam */
+    color:inherit;           /* Warna teks */
+    border-radius:8px;       /* Sudut membulat */
+    line-height:1;           /* Tinggi baris */
+}
+
+.flash-close:hover {                /* Gaya untuk .flash-close:hover */
+    background:rgba(48,39,30,.12);  /* Latar belakang */
+}
+
+.flash.is-hidden {  /* Gaya untuk .flash.is-hidden */
+    display:none;   /* Jenis tata letak */
+}
+
+/* Sembunyikan ikon mata bawaan browser agar tidak tampil ganda dengan tombol kustom.
+   Edge/IE memakai ::-ms-reveal, sedangkan WebKit/Safari memakai dekorasi auto-fill. */
+input[type="password"]::-ms-reveal,                                /* Sembunyikan ikon reveal bawaan Edge/IE */
+input[type="password"]::-ms-clear,                                 /* Sembunyikan tombol hapus isian bawaan Edge/IE */
+input[type="password"]::-webkit-credentials-auto-fill-button,      /* Sembunyikan tombol isi otomatis kredensial WebKit */
+input[type="password"]::-webkit-strong-password-auto-fill-button,  /* Sembunyikan tombol isi otomatis kata sandi kuat WebKit */
+input[type="password"]::-webkit-textfield-decoration-container {   /* Sembunyikan pembungkus dekorasi input kata sandi WebKit */
+    display:none!important;     /* Hilangkan ikon bawaan */
+    visibility:hidden!important;/* Pastikan tidak terlihat */
+    pointer-events:none!important;  /* Tidak bisa diklik */
+}
+
+.pw {                   /* Gaya untuk .pw */
+    position:relative;  /* Jenis posisi elemen */
+}
+
+.pw input {              /* Gaya untuk .pw input */
+    padding-right:52px;  /* Mengatur padding-right */
+}
+
+.pw-toggle {                     /* Gaya untuk .pw-toggle */
+    position:absolute;           /* Jenis posisi elemen */
+    right:6px;                   /* Jarak dari kanan */
+    top:50%;                     /* Mengatur top */
+    transform:translateY(-50%);  /* Mengatur transform */
+    width:38px;                  /* Lebar */
+    height:38px;                 /* Tinggi */
+    padding:0;                   /* Jarak dalam */
+    display:flex;                /* Jenis tata letak */
+    align-items:center;          /* Perataan vertikal item flex */
+    justify-content:center;      /* Perataan horizontal item flex */
+    background:transparent;      /* Latar belakang */
+    border:0;                    /* Garis tepi */
+    box-shadow:none;             /* Bayangan lembut */
+    color:var(--mute);           /* Warna teks */
+    border-radius:12px;          /* Sudut membulat */
+    font-size:18px;              /* Ukuran font */
+}
+
+.pw-toggle {                 /* Tombol ikon mata */
+    transition:background .2s,color .2s,transform .15s;  /* Transisi halus */
+}
+
+.pw-toggle:hover {            /* Gaya untuk .pw-toggle:hover */
+    background:var(--cream);  /* Latar belakang */
+    color:var(--ink);         /* Warna teks */
+}
+
+.pw-toggle:active {       /* Saat ikon mata ditekan */
+    transform:translateY(-50%) scale(.9);  /* Tetap di posisi dan mengecil */
+}
+
+.flash-close {               /* Tombol tutup notifikasi */
+    transition:background .2s,transform .15s;  /* Transisi halus */
+}
+
+.flash-close:active {      /* Saat tombol tutup ditekan */
+    transform:scale(.9);   /* Efek tekan */
+}
+
+.auth-logo {                 /* Gaya untuk .auth-logo */
+    display:flex;            /* Jenis tata letak */
+    justify-content:center;  /* Perataan horizontal item flex */
+    margin-bottom:8px;       /* Jarak luar bawah */
+}
+
+.auth-logo .logo {  /* Gaya untuk .auth-logo .logo */
+    height:72px;    /* Tinggi */
+}
+
+.hint {                             /* Gaya untuk .hint */
+    display:flex;                   /* Jenis tata letak */
+    gap:10px;                       /* Jarak antar elemen */
+    align-items:flex-start;         /* Perataan vertikal item flex */
+    padding:10px 14px;              /* Jarak dalam */
+    margin:0 0 12px;                /* Jarak luar */
+    border-radius:14px;             /* Sudut membulat */
+    background:#e9f1e4;             /* Latar belakang */
+    border:2px solid var(--green);  /* Garis tepi */
+    font-size:14px;                 /* Ukuran font */
+}
+
+.switch-link {                                                            /* Gaya untuk .switch-link */
+    display:flex;                                                         /* Jenis tata letak */
+    align-items:center;                                                   /* Perataan vertikal item flex */
+    justify-content:center;                                               /* Perataan horizontal item flex */
+    gap:8px;                                                              /* Jarak antar elemen */
+    margin-top:6px;                                                       /* Jarak luar atas */
+    padding:12px 16px;                                                    /* Jarak dalam */
+    border:2.5px dashed var(--line);                                      /* Garis tepi */
+    border-radius:16px;                                                   /* Sudut membulat */
+    text-decoration:none;                                                 /* Dekorasi teks */
+    color:var(--mute);                                                    /* Warna teks */
+    transition:background .2s,border-color .2s,transform .15s,color .2s;  /* Mengatur transition */
+}
+
+.switch-link b {       /* Gaya untuk .switch-link b */
+    color:var(--red);  /* Warna teks */
+}
+
+.switch-link i {               /* Gaya untuk .switch-link i */
+    transition:transform .2s;  /* Mengatur transition */
+}
+
+.switch-link:hover {             /* Gaya untuk .switch-link:hover */
+    background:var(--cream);     /* Latar belakang */
+    border-style:solid;          /* Mengatur border-style */
+    border-color:var(--ink);     /* Warna garis tepi */
+    color:var(--ink);            /* Warna teks */
+    transform:translateY(-2px);  /* Mengatur transform */
+}
+
+.switch-link:hover i {          /* Gaya untuk .switch-link:hover i */
+    transform:translateX(4px);  /* Mengatur transform */
+}
+
+.switch-link:active {      /* Gaya untuk .switch-link:active */
+    transform:scale(.97);  /* Mengatur transform */
+}
+
+.page-head {            /* Gaya untuk .page-head */
+    margin:8px 0 24px;  /* Jarak luar */
+}
+
+.filter-panel {          /* Gaya untuk .filter-panel */
+    padding:20px;        /* Jarak dalam */
+    margin-bottom:32px;  /* Jarak luar bawah */
+    max-width:none;      /* Lebar maksimum */
+}
+
+.search-row {            /* Gaya untuk .search-row */
+    display:flex;        /* Jenis tata letak */
+    gap:10px;            /* Jarak antar elemen */
+    margin-bottom:20px;  /* Jarak luar bawah */
+}
+
+.search-row input {  /* Gaya untuk .search-row input */
+    flex:1;          /* Pembagian ruang item flex */
+}
+
+.filter-actions {     /* Gaya untuk .filter-actions */
+    margin-top:20px;  /* Jarak luar atas */
+    display:flex;     /* Jenis tata letak */
+    gap:10px;         /* Jarak antar elemen */
+    flex-wrap:wrap;   /* Pembungkusan item flex */
+}
+
+.results-info {         /* Gaya untuk .results-info */
+    margin:0 0 16px;    /* Jarak luar */
+    color:var(--mute);  /* Warna teks */
+}
+
+.pager {                /* Gaya untuk .pager */
+    margin:28px 0 8px;  /* Jarak luar */
+}
+
+.tabs {                  /* Gaya untuk .tabs */
+    display:flex;        /* Jenis tata letak */
+    gap:8px;             /* Jarak antar elemen */
+    flex-wrap:wrap;      /* Pembungkusan item flex */
+    margin:12px 0 20px;  /* Jarak luar */
+}
+
+.tab {                                         /* Gaya untuk .tab */
+    padding:8px 16px;                          /* Jarak dalam */
+    border:2.5px solid var(--ink);             /* Garis tepi */
+    border-radius:14px;                        /* Sudut membulat */
+    text-decoration:none;                      /* Dekorasi teks */
+    font-weight:600;                           /* Ketebalan font */
+    background:var(--ivory);                   /* Latar belakang */
+    transition:background .2s,transform .15s,box-shadow .15s,color .2s;  /* Mengatur transition */
+    -webkit-tap-highlight-color:transparent;   /* Hilangkan kilatan di mobile */
+}
+
+.tab:hover {                                  /* Gaya untuk .tab:hover */
+    background:var(--cream);                  /* Latar belakang */
+    transform:translateY(-1px);               /* Mengatur transform */
+    box-shadow:0 3px 0 rgba(48,39,30,.16);    /* Bayangan kecil */
+}
+
+.tab:active {            /* Tab saat ditekan */
+    transform:scale(.96);/* Efek tekan */
+    box-shadow:none;     /* Hilangkan bayangan */
+}
+
+.tab.on {                   /* Gaya untuk .tab.on */
+    background:var(--red);  /* Latar belakang */
+    color:var(--ivory);     /* Warna teks */
+}
+
+.tab.on:hover {             /* Tab aktif tetap merah saat di-hover */
+    background:var(--red);  /* Pertahankan warna */
+}
+
+.infobox {                         /* Gaya untuk .infobox */
+    display:flex;                  /* Jenis tata letak */
+    gap:10px;                      /* Jarak antar elemen */
+    align-items:flex-start;        /* Perataan vertikal item flex */
+    padding:12px 14px;             /* Jarak dalam */
+    border:2px solid var(--line);  /* Garis tepi */
+    border-radius:14px;            /* Sudut membulat */
+    background:var(--ivory);       /* Latar belakang */
+    margin:12px 0;                 /* Jarak luar */
+    font-size:14px;                /* Ukuran font */
+}
+
+.infobox.ok {                   /* Gaya untuk .infobox.ok */
+    border-color:var(--green);  /* Warna garis tepi */
+    background:#e9f1e4;         /* Latar belakang */
+}
+
+.rv {                    /* Gaya untuk .rv */
+    display:grid;        /* Jenis tata letak */
+    gap:16px;            /* Jarak antar elemen */
+    padding:16px;        /* Jarak dalam */
+    margin-bottom:18px;  /* Jarak luar bawah */
+}
+
+.rv-poster {                        /* Gaya untuk .rv-poster */
+    width:100%;                     /* Lebar */
+    aspect-ratio:4/3;               /* Rasio lebar-tinggi */
+    object-fit:cover;               /* Cara gambar mengisi bingkai */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:14px;             /* Sudut membulat */
+    background:var(--green);        /* Latar belakang */
+}
+
+.rv-body {        /* Gaya untuk .rv-body */
+    min-width:0;  /* Lebar minimum */
+}
+
+.rv-title {                  /* Gaya untuk .rv-title */
+    margin:8px 0 6px;        /* Jarak luar */
+    font-size:20px;          /* Ukuran font */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+}
+
+.rv-meta {                                                     /* Gaya untuk .rv-meta */
+    display:grid;                                              /* Jenis tata letak */
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));  /* Jumlah dan lebar kolom grid */
+    gap:8px 16px;                                              /* Jarak antar elemen */
+    margin:10px 0;                                             /* Jarak luar */
+    padding:10px 12px;                                         /* Jarak dalam */
+    background:var(--cream);                                   /* Latar belakang */
+    border-radius:12px;                                        /* Sudut membulat */
+    font-size:14px;                                            /* Ukuran font */
+}
+
+.rv-meta dt {                  /* Gaya untuk .rv-meta dt */
+    font-size:12px;            /* Ukuran font */
+    color:var(--mute);         /* Warna teks */
+    text-transform:uppercase;  /* Mengatur text-transform */
+    letter-spacing:.04em;      /* Jarak antar huruf */
+}
+
+.rv-meta dd {                /* Gaya untuk .rv-meta dd */
+    margin:0;                /* Jarak luar */
+    font-weight:600;         /* Ketebalan font */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+}
+
+.rv-desc {                   /* Gaya untuk .rv-desc */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+    margin:8px 0;            /* Jarak luar */
+}
+
+.rv-desc summary {     /* Gaya untuk .rv-desc summary */
+    cursor:pointer;    /* Bentuk kursor */
+    color:var(--red);  /* Warna teks */
+    font-weight:600;   /* Ketebalan font */
+}
+
+.rv-desc p {               /* Gaya untuk .rv-desc p */
+    white-space:pre-line;  /* Mengatur white-space */
+    margin:0;              /* Hapus jarak luar bawaan paragraf */
+}
+
+.rv-desc .rv-tail {        /* Lanjutan deskripsi tersembunyi sebelum dibuka */
+    display:none;          /* Sembunyikan lanjutan di awal */
+}
+
+.rv-desc:has(.rv-more[open]) .rv-dots,
+.rv-desc:has(.rv-more[open]) .rv-more {  /* Sembunyikan "..." dan tombol saat details dibuka */
+    display:none;          /* Hilangkan elipsis dan tombol Baca deskripsi lengkap */
+}
+
+.rv-desc:has(.rv-more[open]) .rv-tail {  /* Tampilkan lanjutan menyambung langsung di paragraf */
+    display:inline;        /* Tampilkan sebaris melanjutkan teks awal */
+}
+
+.rv-note {                             /* Gaya untuk .rv-note */
+    padding:10px 12px;                 /* Jarak dalam */
+    border-left:5px solid var(--red);  /* Mengatur border-left */
+    background:var(--cream);           /* Latar belakang */
+    border-radius:8px;                 /* Sudut membulat */
+    margin:10px 0;                     /* Jarak luar */
+    overflow-wrap:anywhere;            /* Mengatur overflow-wrap */
+}
+
+.rv-actions {            /* Gaya untuk .rv-actions */
+    display:flex;        /* Jenis tata letak */
+    gap:8px;             /* Jarak antar elemen */
+    flex-wrap:wrap;      /* Pembungkusan item flex */
+    align-items:center;  /* Perataan vertikal item flex */
+    margin-top:12px;     /* Jarak luar atas */
+}
+
+.rv-actions input {  /* Gaya untuk .rv-actions input */
+    flex:1 1 220px;  /* Pembagian ruang item flex */
+    width:auto;      /* Lebar */
+}
+
+.tbl-wrap {                         /* Gaya untuk .tbl-wrap */
+    overflow-x:auto;                /* Perilaku konten berlebih horizontal */
+    border:2.5px solid var(--ink);  /* Garis tepi */
+    border-radius:16px;             /* Sudut membulat */
+    background:var(--ivory);        /* Latar belakang */
+}
+
+.tbl {                   /* Gaya untuk .tbl */
+    min-width:760px;     /* Lebar minimum */
+    table-layout:fixed;  /* Mengatur table-layout */
+}
+
+.tbl th {                      /* Gaya untuk .tbl th */
+    background:var(--green);   /* Latar belakang */
+    color:var(--ivory);        /* Warna teks */
+    padding:12px;              /* Jarak dalam */
+    font-size:13px;            /* Ukuran font */
+    text-transform:uppercase;  /* Mengatur text-transform */
+    letter-spacing:.04em;      /* Jarak antar huruf */
+}
+
+.tbl td {                    /* Gaya untuk .tbl td */
+    padding:12px;            /* Jarak dalam */
+    vertical-align:middle;   /* Mengatur vertical-align */
+    overflow-wrap:anywhere;  /* Mengatur overflow-wrap */
+}
+
+.tbl tbody tr:nth-child(even) {  /* Gaya untuk .tbl tbody tr:nth-child(even) */
+    background:#fbf0dc;          /* Latar belakang */
+}
+
+.tbl tbody tr:hover {    /* Gaya untuk .tbl tbody tr:hover */
+    background:#f3e3c8;  /* Latar belakang */
+}
+
+.cell-ellipsis {             /* Gaya untuk .cell-ellipsis */
+    display:block;           /* Jenis tata letak */
+    white-space:nowrap;      /* Mengatur white-space */
+    overflow:hidden;         /* Perilaku konten berlebih */
+    text-overflow:ellipsis;  /* Mengatur text-overflow */
+}
+
+td.cell-ellipsis {       /* Gaya untuk td.cell-ellipsis */
+    display:table-cell;  /* Jenis tata letak */
+}
+
+.user-cell {             /* Gaya untuk .user-cell */
+    display:flex;        /* Jenis tata letak */
+    align-items:center;  /* Perataan vertikal item flex */
+    gap:10px;            /* Jarak antar elemen */
+    min-width:0;         /* Lebar minimum */
+}
+
+.user-cell div {  /* Gaya untuk .user-cell div */
+    min-width:0;  /* Lebar minimum */
+}
+
+.avatar {                         /* Gaya untuk .avatar */
+    display:inline-flex;          /* Jenis tata letak */
+    width:36px;                   /* Lebar */
+    height:36px;                  /* Tinggi */
+    border-radius:50%;            /* Sudut membulat */
+    background:var(--green);      /* Latar belakang */
+    color:var(--ivory);           /* Warna teks */
+    align-items:center;           /* Perataan vertikal item flex */
+    justify-content:center;       /* Perataan horizontal item flex */
+    font-weight:800;              /* Ketebalan font */
+    border:2px solid var(--ink);  /* Garis tepi */
+    flex:none;                    /* Pembagian ruang item flex */
+}
+
+.r-admin {               /* Gaya untuk .r-admin */
+    background:#f0c4a8;  /* Latar belakang */
+}
+
+.r-user {                /* Gaya untuk .r-user */
+    background:#b7dcc9;  /* Latar belakang */
+}
+
+.acts {              /* Gaya untuk .acts */
+    display:flex;    /* Jenis tata letak */
+    gap:6px;         /* Jarak antar elemen */
+    flex-wrap:wrap;  /* Pembungkusan item flex */
+}
+
+.star {             /* Gaya untuk .star */
+    color:#b8860b;  /* Warna teks */
+}
+
+@media(min-width:760px) {                 /* Aturan untuk layar (min-width:760px) */
+    .rv {                                 /* Gaya untuk .rv */
+        grid-template-columns:220px 1fr;  /* Jumlah dan lebar kolom grid */
+    }
+}
+
